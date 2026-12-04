@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 function ams_psr0_autoloader($class)
 {
     // Check if the class belongs to our plugin's namespace

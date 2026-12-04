@@ -195,7 +195,7 @@ class AMS_Admin_Settings {
         }
 
 		// Get current tab
-		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( $_GET['tab'] ) : 'general';
+		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
 
 		// Get current values
 		$api_key             = get_option( 'ams_api_key', '' );

@@ -3,7 +3,7 @@
 ![WordPress](https://img.shields.io/badge/WordPress-6%2B-blue)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-7%2B-purple)
 ![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-GPLv2%2B-green)
 
 AI-powered product search and shopping assistant for WooCommerce stores.
 
@@ -110,7 +110,7 @@ Install the plugin from GitHub releases.
 
 Open the releases page:
 
-https://github.com/positive-studio/assist-my-shop-plugin/releases
+https://github.com/pryvus/assist-my-shop-plugin/releases
 
 Download the latest file:
 
@@ -171,4 +171,4 @@ https://assistmyshop.com
 
 # License
 
-MIT License
+GPL v2 or later

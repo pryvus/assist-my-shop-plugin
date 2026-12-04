@@ -68,12 +68,10 @@ trait Trait_AMS_Data_Privacy
         // Check which privacy laws apply
         $regulations = $this->get_applicable_regulations($store_country, $customer_country);
 
-        // If any regulation applies, check consent
-        if (!empty($regulations)) {
-            if (!$this->has_privacy_consent($order, $regulations)) {
-                // No consent - return no personal data
-                return [];
-            }
+        // Order status and location are not consent to share personal data.
+        // Require an affirmative signal for every order before exporting PII.
+        if (!$this->has_privacy_consent($order, $regulations)) {
+            return [];
         }
 
         // Consent given or no regulation applies

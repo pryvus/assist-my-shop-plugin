@@ -185,10 +185,11 @@ if ( is_array( $sync_progress ) && ! empty( $sync_progress ) ) {
 		$current_processed = isset( $sync_progress['current_processed'] ) ? (int) $sync_progress['current_processed'] : 0;
 		echo '<p>';
 		printf(
+			// translators: 1: content type, 2: processed item count, 3: total item count.
 			esc_html__( 'Currently syncing: %1$s (%2$d of %3$d)', 'assist-my-shop' ),
 			esc_html( (string) $sync_progress['current_post_type'] ),
-			$current_processed,
-			$current_total
+			esc_html( (string) $current_processed ),
+			esc_html( (string) $current_total )
 		);
 		echo '</p>';
 	}
