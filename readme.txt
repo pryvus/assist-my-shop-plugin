@@ -1,4 +1,5 @@
 === Assist My Shop ===
+Contributors: pryvus
 Tags: woocommerce, product search, shopping assistant, ai search
 Requires at least: 5.0
 Tested up to: 7.1
