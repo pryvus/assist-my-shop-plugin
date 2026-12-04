@@ -127,7 +127,7 @@ trait Trait_AMS_Data_Privacy
      * 
      * @param object $order WC_Order object
      * @param array $regulations List of applicable regulations
-     * @return bool True if consent given or orders imply consent
+     * @return bool True only when consent is detected
      */
     private function has_privacy_consent($order, array $regulations): bool
     {

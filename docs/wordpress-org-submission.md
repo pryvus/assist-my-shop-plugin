@@ -11,7 +11,7 @@ The proposed WordPress.org slug is `assist-my-shop`, matching the plugin text do
 - WordPress.org readme validator: no errors after adding the verified `pryvus` account to Contributors. Only optional screenshot and donate-link notes remain.
 - WordPress 7.1 and WooCommerce 11.3: packaged ZIP installed and activated locally; homepage returned HTTP 200.
 - Plugin Check 2.2.0 on the installed ZIP: zero findings.
-- PHPUnit: seven tests, 39 assertions passed, including a new order-consent regression test.
+- PHPUnit: nine tests, 43 assertions passed, including regressions for active CookieYes and order-status consent.
 - PHP syntax check: all plugin PHP files passed.
 
 ## Before submission
