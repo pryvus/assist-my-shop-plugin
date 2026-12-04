@@ -46,15 +46,7 @@ class AMS_CookieYes_Adapter implements AMS_Consent_Adapter_Interface
             }
         }
 
-        // CookieYes stores consent in transients for anonymous users
-        // For orders, we assume completion implies consent unless explicitly refused
-        $status = $order->get_status();
-        
-        // If order was completed/processing, it implies the customer was presented consent before checkout
-        if (in_array($status, ['completed', 'processing', 'on-hold'])) {
-            return true;
-        }
-
+        // An order status does not establish consent to share personal data.
         return null;
     }
 

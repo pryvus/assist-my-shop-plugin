@@ -89,10 +89,8 @@ class AMS_Privacy
             }
         }
 
-        // Fallback: check order status
-        // Completed orders imply consent was given during checkout
-        $status = $order->get_status();
-        return in_array($status, ['completed', 'processing', 'on-hold']);
+        // An order's status does not establish consent to share personal data.
+        return false;
     }
 
     /**

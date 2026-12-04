@@ -2,16 +2,17 @@
 /**
  * Plugin Name: Assist My Shop
  * Plugin URI: https://assistmyshop.com
- * Description: An AI-powered customer support plugin for WooCommerce and WordPress. Provides a chat widget that integrates with your store's data to assist customers in real-time.
- * Version: 1.1.15
+ * Description: Conversational product search for WooCommerce stores, powered by the Assist My Shop service.
+ * Version: 1.1.16
  * Author: Pryvus Inc.
  * Author URI: https://pryvus.com
  * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Requires Plugins: woocommerce
  * Text Domain: assist-my-shop
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 8.0
- * Tested up to: 6.4
  *
  * @package AMS_WP
  * @since   1.0.0
@@ -40,8 +41,6 @@ class AMS_WP_Plugin {
 	public function __construct() {
 		$this->define_constants();
 		$this->load_classes();
-		// Load plugin translations
-		load_plugin_textdomain( 'assist-my-shop', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 		// Initialize components
 		$this->bootstrap_frontend();
 		$this->integrate_chat();
@@ -49,49 +48,6 @@ class AMS_WP_Plugin {
 		$this->add_admin_pages();
 		$this->register_rest_controllers();
 
-		// Initialize GitHub auto-updater (uses releases from the configured repo)
-		// Default repo owner/name can be changed or exposed via admin settings.
-		$github_token = get_option( 'ams_github_token', '' );
-		new AMS_GitHub_Updater( __FILE__, 'positive-studio/assist-my-shop-plugin', $github_token );
-
-
-
-		// Add plugin action link in plugins list to toggle auto-updates
-		add_action( 'admin_post_ams_toggle_auto_update', [ $this, 'handle_toggle_auto_update' ] );
-	}
-
-	/**
-	 * Handle toggle auto-update action.
-	 *
-	 * @return void Updates plugin auto-update flag and redirects back.
-	 */
-	public function handle_toggle_auto_update(): void {
-		if ( ! current_user_can( 'update_plugins' ) ) {
-			wp_die( esc_html__( 'Insufficient permissions.', 'assist-my-shop' ) );
-		}
-
-		$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : '';
-		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'ams_toggle_auto_update' ) ) {
-			wp_die( esc_html__( 'Invalid nonce.', 'assist-my-shop' ) );
-		}
-
-		$action_param = isset( $_REQUEST['ams_action'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['ams_action'] ) ) : '';
-		$action       = $action_param === 'enable' ? 'enable' : 'disable';
-
-		$plugin = plugin_basename( __FILE__ );
-		$auto_updates = (array) get_option( 'auto_update_plugins', [] );
-		if ( $action === 'enable' ) {
-			if ( ! in_array( $plugin, $auto_updates, true ) ) {
-				$auto_updates[] = $plugin;
-			}
-		} else {
-			$auto_updates = array_values( array_diff( $auto_updates, [ $plugin ] ) );
-		}
-		update_option( 'auto_update_plugins', $auto_updates );
-
-		$redirect = wp_get_referer() ? wp_get_referer() : admin_url( 'plugins.php' );
-		wp_safe_redirect( $redirect );
-		exit;
 	}
 
 	/**

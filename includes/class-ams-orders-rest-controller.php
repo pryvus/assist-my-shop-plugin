@@ -155,6 +155,7 @@ class AMS_Orders_Rest_Controller {
 			header( 'X-Woo-AI-Signature: ' . $signature );
 		}
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The HMAC covers these exact JSON bytes.
 		echo $body;
 		exit;
 	}

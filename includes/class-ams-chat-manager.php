@@ -26,8 +26,6 @@ class AMS_Chat_Manager {
 		add_action( 'wp_footer', [ $this, 'add_chat_widget' ] );
 		add_action( 'wp_ajax_ams_chat', [ $this, 'handle_chat_request' ] );
 		add_action( 'wp_ajax_nopriv_ams_chat', [ $this, 'handle_chat_request' ] );
-		add_action( 'wp_ajax_ams_chat_stream', [ $this, 'handle_chat_stream' ] );
-		add_action( 'wp_ajax_nopriv_ams_chat_stream', [ $this, 'handle_chat_stream' ] );
 		add_action( 'wp_ajax_ams_history', [ $this, 'handle_chat_history' ] );
 		add_action( 'wp_ajax_nopriv_ams_history', [ $this, 'handle_chat_history' ] );
 	}
@@ -118,58 +116,6 @@ class AMS_Chat_Manager {
 	}
 
 	/**
-	 * Handle streaming chat AJAX request.
-	 *
-	 * @return void Streams SSE response to client.
-	 */
-	public function handle_chat_stream() {
-		check_ajax_referer( 'ams_chat', 'nonce' );
-
-		$message    = isset( $_POST['message'] ) ? sanitize_text_field( wp_unslash( $_POST['message'] ) ) : '';
-		$session_id = isset( $_POST['session_id'] ) ? sanitize_text_field( wp_unslash( $_POST['session_id'] ) ) : '';
-
-		if ( empty( $message ) ) {
-			header( 'Content-Type: text/event-stream' );
-			echo "data: " . wp_json_encode( [ 'error' => __( 'Message is required', 'assist-my-shop' ) ] ) . "\n\n";
-			wp_die();
-		}
-
-		// Set headers for Server-Sent Events
-		header( 'Content-Type: text/event-stream' );
-		header( 'Cache-Control: no-cache' );
-		header( 'Connection: keep-alive' );
-		header( 'Access-Control-Allow-Origin: *' );
-		header( 'Access-Control-Allow-Headers: Cache-Control' );
-
-		// Disable output buffering for real-time streaming
-		if ( ob_get_level() ) {
-			ob_end_clean();
-		}
-
-		$payload = [
-			'store_url'  => home_url(),
-			'message'    => $message,
-			'session_id' => $session_id,
-			'ai_model'   => 'openai',
-		];
-
-		$customer_token = $this->maybe_mint_customer_token();
-		if ( $customer_token !== '' ) {
-			$payload['customer_token'] = $customer_token;
-		}
-
-		$lookup_form_response = $this->sanitize_lookup_form_response();
-		if ( $lookup_form_response !== null ) {
-			$payload['lookup_form_response'] = $lookup_form_response;
-		}
-
-		// Stream the response from SaaS API (stream handler will echo/flush)
-		$this->api_messenger->stream_from_saas_api( '/chat/stream', $payload );
-
-		wp_die();
-	}
-
-	/**
 	 * Mint a signed customer token for the current WordPress user when possible.
 	 *
 	 * Requires a logged-in WP user, a stored SaaS api key, and a cached SaaS-side
@@ -232,9 +178,11 @@ class AMS_Chat_Manager {
 	 * @return array{form_id: string, values: array<string, string>}|null
 	 */
 	private function sanitize_lookup_form_response(): ?array {
+		check_ajax_referer( 'ams_chat', 'nonce' );
 		if ( ! isset( $_POST['lookup_form_response'] ) || ! is_array( $_POST['lookup_form_response'] ) ) {
 			return null;
 		}
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each submitted field is sanitized below.
 		$raw = wp_unslash( $_POST['lookup_form_response'] );
 		if ( ! is_array( $raw ) ) {
 			return null;

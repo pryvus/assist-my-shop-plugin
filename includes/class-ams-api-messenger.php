@@ -78,9 +78,7 @@ class AMS_Api_Messenger {
 			$data['api_key'] = $this->store_api_key;
 		}
 
-		// Don't log raw data with api_key; use logger which redacts sensitive fields
-	
-		$this->log( 'Sending request to SaaS API', [ 'endpoint' => $endpoint, 'payload' => $data ], 'debug' );
+		$this->log( 'Sending request to SaaS API', [ 'endpoint' => $endpoint ], 'debug' );
 		
 
 		$response = wp_remote_post( self::get_base_url() . $endpoint, [
@@ -100,7 +98,7 @@ class AMS_Api_Messenger {
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$body = wp_remote_retrieve_body( $response );
-		$this->log( 'SaaS API response', [ 'endpoint' => $endpoint, 'code' => $code, 'body' => $body ], 'debug' );
+		$this->log( 'SaaS API response', [ 'endpoint' => $endpoint, 'code' => $code ], 'debug' );
 
 		// Treat any 2xx as success
 		if ( $code >= 200 && $code < 300 ) {
@@ -121,71 +119,6 @@ class AMS_Api_Messenger {
 			default:
 				return [ 'success' => false, 'error' => 'API error: ' . wp_remote_retrieve_response_message( $response ) ];
 		}
-	}
-
-	/**
-	 * Stream Server-Sent Events response from SaaS API.
-	 *
-	 * @param string               $endpoint API endpoint path.
-	 * @param array<string, mixed> $data     Request payload.
-	 * @return void Streams response chunks directly to output.
-	 */
-	public function stream_from_saas_api( $endpoint, $data ): void {
-		if ( $data ) {
-			$data['api_key'] = $this->store_api_key;
-		}
-
-		// Ensure cURL is available
-		if ( ! function_exists( 'curl_init' ) ) {
-			// Output SSE friendly error
-			header( 'Content-Type: text/event-stream' );
-			echo "data: " . json_encode( [ 'error' => 'Server does not support streaming (cURL missing)' ] ) . "\n\n";
-			flush();
-			return;
-		}
-
-		if ( class_exists( 'Trait_AMS_Logger' ) ) {
-			Trait_AMS_Logger::log( 'Starting cURL stream to SaaS API', [ 'endpoint' => $endpoint ], 'debug' );
-		}
-
-		// Use cURL for streaming response
-		$ch = curl_init();
-
-		curl_setopt( $ch, CURLOPT_URL, self::get_base_url() . $endpoint );
-		curl_setopt( $ch, CURLOPT_POST, true );
-		curl_setopt( $ch, CURLOPT_POSTFIELDS, wp_json_encode( $data ) );
-		curl_setopt( $ch, CURLOPT_HTTPHEADER, [
-			'Content-Type: application/json',
-			'Accept: text/event-stream',
-		] );
-		curl_setopt( $ch, CURLOPT_RETURNTRANSFER, false );
-		curl_setopt( $ch, CURLOPT_TIMEOUT, 120 );
-		curl_setopt( $ch, CURLOPT_FOLLOWLOCATION, true );
-
-		// Stream each chunk as it arrives and forward to client
-		curl_setopt( $ch, CURLOPT_WRITEFUNCTION, function ( $ch, $data ) {
-			// Forward the streaming data directly to the client
-			echo $data;
-
-			// Flush output to ensure real-time streaming
-			if ( ob_get_level() ) {
-				ob_flush();
-			}
-			flush();
-
-			return strlen( $data );
-		} );
-
-		// Execute the streaming request
-		curl_exec( $ch );
-
-		if ( curl_error( $ch ) ) {
-			$this->log( 'cURL streaming error', curl_error( $ch ), 'error' );
-			echo "data: " . json_encode( [ 'error' => 'Connection error: ' . curl_error( $ch ) ] ) . "\n\n";
-			flush();
-		}
-
-		curl_close( $ch );
 	}
 
 	/**

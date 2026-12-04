@@ -160,7 +160,7 @@ class AMS_Sync_AS {
 				$error = $response['message'];
 			}
 			$this->log( 'AS sync chunk failed', [ 'type' => $type, 'count' => count( $items ), 'error' => $error ], 'error' );
-			throw new RuntimeException( 'AMS sync chunk failed: ' . $error );
+			throw new RuntimeException( 'AMS sync chunk failed: ' . esc_html( $error ) );
 		}
 
 		$this->advance_progress( count( $items ) );
