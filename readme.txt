@@ -62,7 +62,7 @@ The plugin may transmit store catalog data, chat messages, session identifiers, 
 
 = 1.1.19 =
 
-* Prefix template variables and omit empty locale translation files from the package.
+* Prefix template variables for WordPress Plugin Check.
 
 = 1.1.18 =
 
