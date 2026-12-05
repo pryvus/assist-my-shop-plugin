@@ -1,4 +1,4 @@
-class AssimyshChat {
+class AssistMyShopChat {
     constructor() {
         this.isOpen = false;
         this.sessionId = this.generateSessionId();
@@ -16,8 +16,8 @@ class AssimyshChat {
 
     setGreetingMessage() {
         this.greetingMessage = 'Hello! How can I help you today?';
-        if (typeof Assimysh !== 'undefined' && Assimysh && Assimysh.assistantName) {
-            this.greetingMessage = `Hello! My name is ${Assimysh.assistantName}! How can I help you today?`
+        if (typeof AssistMyShop !== 'undefined' && AssistMyShop && AssistMyShop.assistantName) {
+            this.greetingMessage = `Hello! My name is ${AssistMyShop.assistantName}! How can I help you today?`
         }
     }
 
@@ -115,14 +115,14 @@ class AssimyshChat {
 
     isStreamingSupported() {
         // Check if EventSource is supported and if we have a streaming endpoint
-        const ams = this.getAssimyshAjax();
+        const ams = this.getAssistMyShopAjax();
         return (typeof EventSource !== 'undefined') && !!(ams && ams.streaming_enabled);
     }
 
-    getAssimyshAjax() {
-        // Return localized Assimysh object safely with sensible fallbacks
-        if (typeof Assimysh !== 'undefined' && Assimysh && Assimysh.AssimyshAjax) {
-            return Assimysh.AssimyshAjax;
+    getAssistMyShopAjax() {
+        // Return localized AssistMyShop object safely with sensible fallbacks
+        if (typeof AssistMyShop !== 'undefined' && AssistMyShop && AssistMyShop.AssistMyShopAjax) {
+            return AssistMyShop.AssistMyShopAjax;
         }
 
         return {
@@ -142,12 +142,12 @@ class AssimyshChat {
         this.showStreamingTyping();
 
         try {
-            const amsAjax = this.getAssimyshAjax();
+            const amsAjax = this.getAssistMyShopAjax();
             console.log('Starting streaming request to:', amsAjax.ajax_url);
 
             // Use WordPress AJAX endpoint for streaming to avoid CORS issues
             const params = new URLSearchParams({
-                action: 'assimysh_chat_stream',
+                action: 'assistmyshop_chat_stream',
                 nonce: amsAjax.nonce || '',
                 message: message,
                 session_id: this.sessionId,
@@ -233,14 +233,14 @@ class AssimyshChat {
         this.showTyping();
 
         try {
-            const amsAjax = this.getAssimyshAjax();
+            const amsAjax = this.getAssistMyShopAjax();
             const response = await fetch(amsAjax.ajax_url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
                 },
                 body: new URLSearchParams({
-                    action: 'assimysh_chat',
+                    action: 'assistmyshop_chat',
                     nonce: amsAjax.nonce || '',
                     message: message,
                     session_id: this.sessionId,
@@ -518,9 +518,9 @@ class AssimyshChat {
     async sendLookupFormResponse(formId, values) {
         this.showTyping();
         try {
-            const amsAjax = this.getAssimyshAjax();
+            const amsAjax = this.getAssistMyShopAjax();
             const params = new URLSearchParams({
-                action: 'assimysh_chat',
+                action: 'assistmyshop_chat',
                 nonce: amsAjax.nonce || '',
                 message: 'Submitted order lookup form',
                 session_id: this.sessionId,
@@ -794,7 +794,7 @@ class AssimyshChat {
             return '';
         }
 
-        const amsAjax = this.getAssimyshAjax();
+        const amsAjax = this.getAssistMyShopAjax();
         const base = String(amsAjax.cart_url || '').trim();
         if (!base) {
             return '';
@@ -810,7 +810,7 @@ class AssimyshChat {
             return '';
         }
 
-        const amsAjax = this.getAssimyshAjax();
+        const amsAjax = this.getAssistMyShopAjax();
         const currencyCode = amsAjax.currency_code || 'USD';
         const locale = amsAjax.locale || undefined;
 
@@ -1178,14 +1178,14 @@ class AssimyshChat {
         if (!this.sessionId) return;
 
         try {
-            const amsAjax = this.getAssimyshAjax();
+            const amsAjax = this.getAssistMyShopAjax();
             const response = await fetch(amsAjax.ajax_url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
                 },
                 body: new URLSearchParams({
-                    action: 'assimysh_history',
+                    action: 'assistmyshop_history',
                     nonce: amsAjax.nonce || '',
                     session_id: this.sessionId,
                 }),
@@ -1248,18 +1248,18 @@ class AssimyshChat {
     }
 
     generateSessionId() {
-        const stored = localStorage.getItem('assimysh_session_id');
+        const stored = localStorage.getItem('assistmyshop_session_id');
         if (stored) {
             return stored;
         }
 
         const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-        localStorage.setItem('assimysh_session_id', sessionId);
+        localStorage.setItem('assistmyshop_session_id', sessionId);
         return sessionId;
     }
 }
 
 // Initialize chat when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
-    new AssimyshChat();
+    new AssistMyShopChat();
 });

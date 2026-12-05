@@ -4,8 +4,8 @@ declare( strict_types=1 );
 
 use PHPUnit\Framework\TestCase;
 
-if ( ! class_exists( 'ASSIMYSH_Test_Product_Double' ) ) {
-	class ASSIMYSH_Test_Product_Double {
+if ( ! class_exists( 'ASSISTMYSHOP_Test_Product_Double' ) ) {
+	class ASSISTMYSHOP_Test_Product_Double {
 		private string $type;
 		private array $children;
 
@@ -26,7 +26,7 @@ if ( ! class_exists( 'ASSIMYSH_Test_Product_Double' ) ) {
 
 if ( ! function_exists( 'wc_get_products' ) ) {
 	function wc_get_products( array $args = [] ): array {
-		$products = $GLOBALS['assimysh_test_wc_products'] ?? [];
+		$products = $GLOBALS['assistmyshop_test_wc_products'] ?? [];
 
 		if ( isset( $args['include'] ) && is_array( $args['include'] ) ) {
 			return array_values( array_map( 'intval', $args['include'] ) );
@@ -38,7 +38,7 @@ if ( ! function_exists( 'wc_get_products' ) ) {
 
 if ( ! function_exists( 'wc_get_product' ) ) {
 	function wc_get_product( int $id ) {
-		$map = $GLOBALS['assimysh_test_wc_product_map'] ?? [];
+		$map = $GLOBALS['assistmyshop_test_wc_product_map'] ?? [];
 		return $map[ $id ] ?? null;
 	}
 }
@@ -50,19 +50,19 @@ final class AMSSourceProductTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$GLOBALS['assimysh_test_wc_products'] = [];
-		$GLOBALS['assimysh_test_wc_product_map'] = [];
+		$GLOBALS['assistmyshop_test_wc_products'] = [];
+		$GLOBALS['assistmyshop_test_wc_product_map'] = [];
 	}
 
 	public function test_get_item_ids_expands_variable_products_to_unique_variations(): void {
-		$GLOBALS['assimysh_test_wc_products'] = [ 10, 20, 10, 30 ];
-		$GLOBALS['assimysh_test_wc_product_map'] = [
-			10 => new ASSIMYSH_Test_Product_Double( 'variable', [ 11, 12 ] ),
-			20 => new ASSIMYSH_Test_Product_Double( 'variable', [ 12, 13 ] ),
-			30 => new ASSIMYSH_Test_Product_Double( 'simple' ),
+		$GLOBALS['assistmyshop_test_wc_products'] = [ 10, 20, 10, 30 ];
+		$GLOBALS['assistmyshop_test_wc_product_map'] = [
+			10 => new ASSISTMYSHOP_Test_Product_Double( 'variable', [ 11, 12 ] ),
+			20 => new ASSISTMYSHOP_Test_Product_Double( 'variable', [ 12, 13 ] ),
+			30 => new ASSISTMYSHOP_Test_Product_Double( 'simple' ),
 		];
 
-		$source = new ASSIMYSH_Source_Product();
+		$source = new ASSISTMYSHOP_Source_Product();
 		$item_ids = $source->get_item_ids();
 
 		$this->assertSame( [ 11, 12, 13, 30 ], $item_ids );

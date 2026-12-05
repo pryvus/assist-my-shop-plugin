@@ -1,10 +1,10 @@
 <?php
 
-class ASSIMYSH_Sync_Scheduler {
+class ASSISTMYSHOP_Sync_Scheduler {
 	private const GROUP = 'assist-my-shop';
-	private const CRON_INTERVAL = 'assimysh_every_minute';
-	private const SINGLE_HOOK = 'assimysh_sync_process_queue';
-	private const RECURRING_HOOK = 'assimysh_sync_process_queue_recurring';
+	private const CRON_INTERVAL = 'assistmyshop_every_minute';
+	private const SINGLE_HOOK = 'assistmyshop_sync_process_queue';
+	private const RECURRING_HOOK = 'assistmyshop_sync_process_queue_recurring';
 	private const STALE_SINGLE_TIMEOUT_SECONDS = 120;
 
 	public static function register_cron_interval( array $schedules ): array {
@@ -113,7 +113,7 @@ class ASSIMYSH_Sync_Scheduler {
 	}
 
 	private static function get_stale_single_timeout_seconds(): int {
-		$value = apply_filters( 'assimysh_sync_stale_single_timeout_seconds', self::STALE_SINGLE_TIMEOUT_SECONDS );
+		$value = apply_filters( 'assistmyshop_sync_stale_single_timeout_seconds', self::STALE_SINGLE_TIMEOUT_SECONDS );
 		return max( 60, (int) $value );
 	}
 
@@ -125,6 +125,6 @@ class ASSIMYSH_Sync_Scheduler {
 			return false;
 		}
 
-		return (bool) apply_filters( 'assimysh_sync_use_action_scheduler', true );
+		return (bool) apply_filters( 'assistmyshop_sync_use_action_scheduler', true );
 	}
 }

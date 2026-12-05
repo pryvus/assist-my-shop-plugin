@@ -16,8 +16,8 @@ require_once __DIR__ . '/../../includes/privacy/contest/adapters/class-ams-cooki
 require_once __DIR__ . '/../../includes/privacy/class-ams-privacy.php';
 
 final class AMSPrivacyTest extends TestCase {
-	private function manager(): ASSIMYSH_Privacy {
-		return ( new ReflectionClass( ASSIMYSH_Privacy::class ) )->newInstanceWithoutConstructor();
+	private function manager(): ASSISTMYSHOP_Privacy {
+		return ( new ReflectionClass( ASSISTMYSHOP_Privacy::class ) )->newInstanceWithoutConstructor();
 	}
 
 	public function test_fulfilled_order_is_not_consent_to_share_personal_data(): void {
@@ -36,7 +36,7 @@ final class AMSPrivacyTest extends TestCase {
 	}
 
 	public function test_active_cookieyes_does_not_infer_consent_from_order_status(): void {
-		$adapter = new class extends ASSIMYSH_CookieYes_Adapter {
+		$adapter = new class extends ASSISTMYSHOP_CookieYes_Adapter {
 			public function is_plugin_active(): bool {
 				return true;
 			}
@@ -53,7 +53,7 @@ final class AMSPrivacyTest extends TestCase {
 	}
 
 	public function test_active_cookieyes_accepts_explicit_order_consent(): void {
-		$adapter = new class extends ASSIMYSH_CookieYes_Adapter {
+		$adapter = new class extends ASSISTMYSHOP_CookieYes_Adapter {
 			public function is_plugin_active(): bool {
 				return true;
 			}

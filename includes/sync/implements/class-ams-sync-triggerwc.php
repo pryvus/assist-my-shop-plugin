@@ -4,12 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class ASSIMYSH_Sync_TriggerWC {
-	use ASSIMYSH_Trait_Sync_Enabled_Types;
+class ASSISTMYSHOP_Sync_TriggerWC {
+	use ASSISTMYSHOP_Trait_Sync_Enabled_Types;
 
-	private ASSIMYSH_Sync_Orchestrator $orchestrator;
+	private ASSISTMYSHOP_Sync_Orchestrator $orchestrator;
 
-	public function __construct( ASSIMYSH_Sync_Orchestrator $orchestrator ) {
+	public function __construct( ASSISTMYSHOP_Sync_Orchestrator $orchestrator ) {
 		$this->orchestrator = $orchestrator;
 		$this->init_enabled_types();
 	}
@@ -29,7 +29,7 @@ class ASSIMYSH_Sync_TriggerWC {
 			return;
 		}
 
-		$request = new ASSIMYSH_Sync_Request( 'delta', [ 'order' ], [ $order_id ], 'new_order' );
+		$request = new ASSISTMYSHOP_Sync_Request( 'delta', [ 'order' ], [ $order_id ], 'new_order' );
 		$this->orchestrator->run( $request );
 	}
 
@@ -38,7 +38,7 @@ class ASSIMYSH_Sync_TriggerWC {
 			return;
 		}
 
-		$request = new ASSIMYSH_Sync_Request( 'delta', [ 'product' ], [ $product_id ], 'product_update' );
+		$request = new ASSISTMYSHOP_Sync_Request( 'delta', [ 'product' ], [ $product_id ], 'product_update' );
 		$this->orchestrator->run( $request );
 	}
 

@@ -10,9 +10,9 @@
  * - PIPEDA (Canada)
  * - DPA 2018 (UK)
  * 
- * @trait ASSIMYSH_Trait_Data_Privacy
+ * @trait ASSISTMYSHOP_Trait_Data_Privacy
  */
-trait ASSIMYSH_Trait_Data_Privacy
+trait ASSISTMYSHOP_Trait_Data_Privacy
 {
     /**
      * EU Member States and EEA countries for GDPR compliance
@@ -132,7 +132,7 @@ trait ASSIMYSH_Trait_Data_Privacy
     private function has_privacy_consent($order, array $regulations): bool
     {
         // Use Consent Manager to detect consent from various plugins
-        $privacy_manager = ASSIMYSH_Privacy::get_instance();
+        $privacy_manager = ASSISTMYSHOP_Privacy::get_instance();
         return $privacy_manager->detect_consent($order);
     }
 
@@ -170,7 +170,7 @@ trait ASSIMYSH_Trait_Data_Privacy
         $store_country = WC()->countries->get_base_country();
         $regulations = $this->get_applicable_regulations($store_country, $order->get_billing_country());
         
-        $consent_manager = ASSIMYSH_Privacy::get_instance();
+        $consent_manager = ASSISTMYSHOP_Privacy::get_instance();
         $consent_info = $consent_manager->get_consent_info($order);
 
         return [

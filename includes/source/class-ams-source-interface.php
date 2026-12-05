@@ -1,6 +1,6 @@
 <?php
 
-interface ASSIMYSH_Source_Interface {
+interface ASSISTMYSHOP_Source_Interface {
     public function get_items_count(): int;
     public function get_item_ids(): array;
     public function get_items(): array;

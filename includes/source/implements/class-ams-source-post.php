@@ -1,7 +1,7 @@
 <?php
 
 
-class ASSIMYSH_Source_Post implements ASSIMYSH_Source_Interface
+class ASSISTMYSHOP_Source_Post implements ASSISTMYSHOP_Source_Interface
 {
 
     private string $post_type = 'post';

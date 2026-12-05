@@ -4,18 +4,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function assimysh_psr0_autoloader($class)
+function assistmyshop_psr0_autoloader($class)
 {
     // Check if the class belongs to our plugin's namespace
-    if (strpos($class, 'ASSIMYSH_') === 0) {
+    if (strpos($class, 'ASSISTMYSHOP_') === 0) {
         $basedir = plugin_dir_path(__FILE__) . 'includes' . DIRECTORY_SEPARATOR;
-        return assimysh_load_class_or_inetrface($class, $basedir);
+        return assistmyshop_load_class_or_inetrface($class, $basedir);
     }
 }
 
-function assimysh_load_class_or_inetrface($class, $basedir)
+function assistmyshop_load_class_or_inetrface($class, $basedir)
 {
-    $class_short = substr($class, strlen('ASSIMYSH_'));
+    $class_short = substr($class, strlen('ASSISTMYSHOP_'));
     $filename_base = strtolower(str_replace('_', '-', $class_short));
     $privacy_files = [
         'Consent_Adapter_Interface' => 'privacy/contest/interface-ams-consent-adapter.php',

@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$assimysh_store_status_snapshot = ASSIMYSH_Api_Messenger::get()->get_store_status_snapshot();
-if ( ! empty( $assimysh_store_status_snapshot['success'] ) && ! empty( $assimysh_store_status_snapshot['limit_reached'] ) ) :
+$assistmyshop_store_status_snapshot = ASSISTMYSHOP_Api_Messenger::get()->get_store_status_snapshot();
+if ( ! empty( $assistmyshop_store_status_snapshot['success'] ) && ! empty( $assistmyshop_store_status_snapshot['limit_reached'] ) ) :
 	?>
 	<div class="notice notice-error">
 		<p><?php esc_html_e( 'Your store has reached its query limit. The chat widget is hidden on the storefront until requests become available again or the plan is upgraded.', 'assist-my-shop' ); ?></p>
@@ -28,7 +28,7 @@ endif;
 ?>
 
 <form method="post" action="">
-    <?php wp_nonce_field( 'assimysh_save_settings', 'assimysh_settings_nonce' ); ?>
+    <?php wp_nonce_field( 'assistmyshop_save_settings', 'assistmyshop_settings_nonce' ); ?>
 	<input type="hidden" name="tab" value="general">
 	<table class="form-table">
 		<tr>
@@ -87,14 +87,14 @@ endif;
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Sync Engine', 'assist-my-shop' ); ?></th>
 			<td>
-				<?php $assimysh_sync_engine = get_option( 'assimysh_sync_engine', 'batcher' ); ?>
+				<?php $assistmyshop_sync_engine = get_option( 'assistmyshop_sync_engine', 'batcher' ); ?>
 				<fieldset>
 					<label>
-						<input type="radio" name="sync_engine" value="batcher" <?php checked( $assimysh_sync_engine, 'batcher' ); ?> />
+						<input type="radio" name="sync_engine" value="batcher" <?php checked( $assistmyshop_sync_engine, 'batcher' ); ?> />
 						<?php esc_html_e( 'Batcher (default)', 'assist-my-shop' ); ?>
 					</label><br>
 					<label>
-						<input type="radio" name="sync_engine" value="action_scheduler" <?php checked( $assimysh_sync_engine, 'action_scheduler' ); ?> />
+						<input type="radio" name="sync_engine" value="action_scheduler" <?php checked( $assistmyshop_sync_engine, 'action_scheduler' ); ?> />
 						<?php esc_html_e( 'Action Scheduler jobs (50 items per job)', 'assist-my-shop' ); ?>
 					</label>
 					<p class="description"><?php esc_html_e( 'Batcher uses the internal queue with cron-driven chunking. Action Scheduler schedules one job per 50 items; jobs run sequentially in the assist-my-shop group.', 'assist-my-shop' ); ?></p>
@@ -129,43 +129,43 @@ endif;
 	printf(
 		'%s %s',
 		esc_html__( 'Last sync:', 'assist-my-shop' ),
-		esc_html( get_option( 'assimysh_last_sync', esc_html__( 'Never', 'assist-my-shop' ) ) )
+		esc_html( get_option( 'assistmyshop_last_sync', esc_html__( 'Never', 'assist-my-shop' ) ) )
 	);
 	?>
 </p>
 <?php
-$assimysh_batcher = null;
-$assimysh_sync_progress = null;
-$assimysh_active_engine = get_option( 'assimysh_sync_engine', 'batcher' );
+$assistmyshop_batcher = null;
+$assistmyshop_sync_progress = null;
+$assistmyshop_active_engine = get_option( 'assistmyshop_sync_engine', 'batcher' );
 
-if ( $assimysh_active_engine === 'batcher' && class_exists( 'ASSIMYSH_Batcher' ) ) {
-	$assimysh_batcher = new ASSIMYSH_Batcher();
-	$assimysh_sync_progress = $assimysh_batcher->get_sync_progress_snapshot();
+if ( $assistmyshop_active_engine === 'batcher' && class_exists( 'ASSISTMYSHOP_Batcher' ) ) {
+	$assistmyshop_batcher = new ASSISTMYSHOP_Batcher();
+	$assistmyshop_sync_progress = $assistmyshop_batcher->get_sync_progress_snapshot();
 }
 
-if ( ! $assimysh_sync_progress ) {
-	$assimysh_sync_progress = get_option( 'assimysh_sync_progress', null );
+if ( ! $assistmyshop_sync_progress ) {
+	$assistmyshop_sync_progress = get_option( 'assistmyshop_sync_progress', null );
 }
 
-if ( is_array( $assimysh_sync_progress ) && ! empty( $assimysh_sync_progress ) ) {
-	if ( isset( $assimysh_sync_progress['total'] ) ) {
-		$assimysh_total = (int) $assimysh_sync_progress['total'];
-	} elseif ( isset( $assimysh_sync_progress['overall_total'] ) ) {
-		$assimysh_total = (int) $assimysh_sync_progress['overall_total'];
+if ( is_array( $assistmyshop_sync_progress ) && ! empty( $assistmyshop_sync_progress ) ) {
+	if ( isset( $assistmyshop_sync_progress['total'] ) ) {
+		$assistmyshop_total = (int) $assistmyshop_sync_progress['total'];
+	} elseif ( isset( $assistmyshop_sync_progress['overall_total'] ) ) {
+		$assistmyshop_total = (int) $assistmyshop_sync_progress['overall_total'];
 	} else {
-		$assimysh_total = 0;
+		$assistmyshop_total = 0;
 	}
 
-	if ( isset( $assimysh_sync_progress['processed'] ) ) {
-		$assimysh_processed = (int) $assimysh_sync_progress['processed'];
-	} elseif ( isset( $assimysh_sync_progress['overall_processed'] ) ) {
-		$assimysh_processed = (int) $assimysh_sync_progress['overall_processed'];
+	if ( isset( $assistmyshop_sync_progress['processed'] ) ) {
+		$assistmyshop_processed = (int) $assistmyshop_sync_progress['processed'];
+	} elseif ( isset( $assistmyshop_sync_progress['overall_processed'] ) ) {
+		$assistmyshop_processed = (int) $assistmyshop_sync_progress['overall_processed'];
 	} else {
-		$assimysh_processed = 0;
+		$assistmyshop_processed = 0;
 	}
 
-	$assimysh_percent = $assimysh_total > 0 ? (int) round( ( $assimysh_processed / $assimysh_total ) * 100 ) : 0;
-	$status = isset( $assimysh_sync_progress['status'] ) ? (string) $assimysh_sync_progress['status'] : 'in_progress';
+	$assistmyshop_percent = $assistmyshop_total > 0 ? (int) round( ( $assistmyshop_processed / $assistmyshop_total ) * 100 ) : 0;
+	$status = isset( $assistmyshop_sync_progress['status'] ) ? (string) $assistmyshop_sync_progress['status'] : 'in_progress';
 
 	echo '<div class="notice notice-info inline">';
 	if ( $status === 'queued' ) {
@@ -174,33 +174,33 @@ if ( is_array( $assimysh_sync_progress ) && ! empty( $assimysh_sync_progress ) )
 		echo '<p><strong>' . esc_html__( 'Last sync completed.', 'assist-my-shop' ) . '</strong></p>';
 	}
 	echo '<p><strong>' . esc_html__( 'Progress:', 'assist-my-shop' ) . '</strong> '
-		. esc_html( (string) $assimysh_processed ) . ' '
+		. esc_html( (string) $assistmyshop_processed ) . ' '
 		. esc_html__( 'of', 'assist-my-shop' ) . ' '
-		. esc_html( (string) $assimysh_total ) . ' '
+		. esc_html( (string) $assistmyshop_total ) . ' '
 		. esc_html__( 'items', 'assist-my-shop' )
-		. ' (' . esc_html( (string) $assimysh_percent ) . '%)</p>';
+		. ' (' . esc_html( (string) $assistmyshop_percent ) . '%)</p>';
 
-	if ( ! empty( $assimysh_sync_progress['current_post_type'] ) ) {
-		$assimysh_current_total = isset( $assimysh_sync_progress['current_total'] ) ? (int) $assimysh_sync_progress['current_total'] : 0;
-		$assimysh_current_processed = isset( $assimysh_sync_progress['current_processed'] ) ? (int) $assimysh_sync_progress['current_processed'] : 0;
+	if ( ! empty( $assistmyshop_sync_progress['current_post_type'] ) ) {
+		$assistmyshop_current_total = isset( $assistmyshop_sync_progress['current_total'] ) ? (int) $assistmyshop_sync_progress['current_total'] : 0;
+		$assistmyshop_current_processed = isset( $assistmyshop_sync_progress['current_processed'] ) ? (int) $assistmyshop_sync_progress['current_processed'] : 0;
 		echo '<p>';
 		printf(
 			// translators: 1: content type, 2: processed item count, 3: total item count.
 			esc_html__( 'Currently syncing: %1$s (%2$d of %3$d)', 'assist-my-shop' ),
-			esc_html( (string) $assimysh_sync_progress['current_post_type'] ),
-			esc_html( (string) $assimysh_current_processed ),
-			esc_html( (string) $assimysh_current_total )
+			esc_html( (string) $assistmyshop_sync_progress['current_post_type'] ),
+			esc_html( (string) $assistmyshop_current_processed ),
+			esc_html( (string) $assistmyshop_current_total )
 		);
 		echo '</p>';
 	}
 	echo '</div>';
 }
 
-$assimysh_debug_active_job = [];
-$assimysh_debug_queue_items = [];
-if ( $assimysh_batcher instanceof ASSIMYSH_Batcher ) {
-	$assimysh_debug_active_job = $assimysh_batcher->get_active_job();
-	$assimysh_debug_queue_items = $assimysh_batcher->get_queue_items();
+$assistmyshop_debug_active_job = [];
+$assistmyshop_debug_queue_items = [];
+if ( $assistmyshop_batcher instanceof ASSISTMYSHOP_Batcher ) {
+	$assistmyshop_debug_active_job = $assistmyshop_batcher->get_active_job();
+	$assistmyshop_debug_queue_items = $assistmyshop_batcher->get_queue_items();
 }
 ?>
 <p>
@@ -211,9 +211,9 @@ if ( $assimysh_batcher instanceof ASSIMYSH_Batcher ) {
 <h3>Sync Queue Debug</h3>
 <p class="description">Raw queue data for debugging.</p>
 <p><strong>Active job:</strong></p>
-<pre style="max-height:220px; overflow:auto; background:#f6f7f7; border:1px solid #dcdcde; padding:10px;"><?php echo esc_html( wp_json_encode( $assimysh_debug_active_job, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ?: '{}' ); ?></pre>
+<pre style="max-height:220px; overflow:auto; background:#f6f7f7; border:1px solid #dcdcde; padding:10px;"><?php echo esc_html( wp_json_encode( $assistmyshop_debug_active_job, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ?: '{}' ); ?></pre>
 <p><strong>Queued requests:</strong></p>
-<pre style="max-height:260px; overflow:auto; background:#f6f7f7; border:1px solid #dcdcde; padding:10px;"><?php echo esc_html( wp_json_encode( $assimysh_debug_queue_items, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ?: '[]' ); ?></pre>
+<pre style="max-height:260px; overflow:auto; background:#f6f7f7; border:1px solid #dcdcde; padding:10px;"><?php echo esc_html( wp_json_encode( $assistmyshop_debug_queue_items, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ?: '[]' ); ?></pre>
 
 <div id="ams-sync-progress-container" style="display:none; margin-top:10px; max-width:480px;">
 	<div style="background:#eee; border:1px solid #ddd; height:18px; border-radius:3px; overflow:hidden;">

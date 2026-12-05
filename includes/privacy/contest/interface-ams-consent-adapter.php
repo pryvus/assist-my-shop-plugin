@@ -5,7 +5,7 @@
  * 
  * Defines contract for detecting consent from various cookie consent plugins
  */
-interface ASSIMYSH_Consent_Adapter_Interface
+interface ASSISTMYSHOP_Consent_Adapter_Interface
 {
     /**
      * Check if the consent plugin is active

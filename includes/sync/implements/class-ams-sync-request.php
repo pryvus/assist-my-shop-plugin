@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class ASSIMYSH_Sync_Request {
+class ASSISTMYSHOP_Sync_Request {
 	private string $request_id;
 	private int $created_at;
 	private string $mode;
@@ -76,6 +76,6 @@ class ASSIMYSH_Sync_Request {
 			return wp_generate_uuid4();
 		}
 
-		return uniqid( 'assimysh_sync_', true );
+		return uniqid( 'assistmyshop_sync_', true );
 	}
 }

@@ -6,7 +6,7 @@
  * Orchestrates consent detection across multiple cookie consent plugins
  * Uses adapter pattern to support Complianz, CookieYes, and Moove
  */
-class ASSIMYSH_Privacy
+class ASSISTMYSHOP_Privacy
 {
     /**
      * Singleton instance
@@ -20,9 +20,9 @@ class ASSIMYSH_Privacy
 
     /**
      * Get singleton instance
-     * @return ASSIMYSH_Privacy
+     * @return ASSISTMYSHOP_Privacy
      */
-    public static function get_instance(): ASSIMYSH_Privacy
+    public static function get_instance(): ASSISTMYSHOP_Privacy
     {
         if (self::$instance === null) {
             self::$instance = new self();
@@ -43,19 +43,19 @@ class ASSIMYSH_Privacy
      */
     private function register_adapters(): void
     {
-        $this->adapters[] = new ASSIMYSH_Complianz_Adapter();
-        $this->adapters[] = new ASSIMYSH_CookieYes_Adapter();
-        $this->adapters[] = new ASSIMYSH_Moove_Adapter();
+        $this->adapters[] = new ASSISTMYSHOP_Complianz_Adapter();
+        $this->adapters[] = new ASSISTMYSHOP_CookieYes_Adapter();
+        $this->adapters[] = new ASSISTMYSHOP_Moove_Adapter();
 
         // Allow custom adapters to be registered
-        do_action('assimysh_register_consent_adapters', $this);
+        do_action('assistmyshop_register_consent_adapters', $this);
     }
 
     /**
      * Register a custom consent adapter
-     * @param ASSIMYSH_Consent_Adapter_Interface $adapter
+     * @param ASSISTMYSHOP_Consent_Adapter_Interface $adapter
      */
-    public function register_adapter(ASSIMYSH_Consent_Adapter_Interface $adapter): void
+    public function register_adapter(ASSISTMYSHOP_Consent_Adapter_Interface $adapter): void
     {
         $this->adapters[] = $adapter;
     }
@@ -110,7 +110,7 @@ class ASSIMYSH_Privacy
 
     /**
      * Get all registered adapters
-     * @return ASSIMYSH_Consent_Adapter_Interface[]
+     * @return ASSISTMYSHOP_Consent_Adapter_Interface[]
      */
     public function get_adapters(): array
     {

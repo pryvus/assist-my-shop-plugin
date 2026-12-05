@@ -7,11 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * API communication layer for Assist My Shop SaaS backend.
  */
-class ASSIMYSH_Api_Messenger {
+class ASSISTMYSHOP_Api_Messenger {
 
-	use ASSIMYSH_Trait_Logger;
+	use ASSISTMYSHOP_Trait_Logger;
 
-	private static ?ASSIMYSH_Api_Messenger $instance = null;
+	private static ?ASSISTMYSHOP_Api_Messenger $instance = null;
 
 	/**
 	 * Base URL for the SaaS API endpoint.
@@ -34,7 +34,7 @@ class ASSIMYSH_Api_Messenger {
 	 *
 	 * @var string
 	 */
-	private const STORE_STATUS_TRANSIENT = 'assimysh_store_status_snapshot';
+	private const STORE_STATUS_TRANSIENT = 'assistmyshop_store_status_snapshot';
 
 	/**
 	 * Constructor.
@@ -51,7 +51,7 @@ class ASSIMYSH_Api_Messenger {
 	 * @return string API base URL.
 	 */
 	private static function get_base_url(): string {
-		return defined( 'ASSIMYSH_API_BASE_URL' ) ? ASSIMYSH_API_BASE_URL : self::API_BASE_URL;
+		return defined( 'ASSISTMYSHOP_API_BASE_URL' ) ? ASSISTMYSHOP_API_BASE_URL : self::API_BASE_URL;
 	}
 
 	/**
@@ -63,7 +63,7 @@ class ASSIMYSH_Api_Messenger {
 	 * @return void
 	 */
 	private function define_properties(): void {
-		$this->store_api_key = get_option( 'assimysh_api_key', '' );
+		$this->store_api_key = get_option( 'assistmyshop_api_key', '' );
 	}
 
 	/**
@@ -164,7 +164,7 @@ class ASSIMYSH_Api_Messenger {
 		];
 
 		if ( isset( $result['store_info']['id'] ) && is_numeric( $result['store_info']['id'] ) ) {
-			update_option( 'assimysh_store_id', (int) $result['store_info']['id'], false );
+			update_option( 'assistmyshop_store_id', (int) $result['store_info']['id'], false );
 		}
 
 		$this->cache_store_status( $result );
@@ -204,9 +204,9 @@ class ASSIMYSH_Api_Messenger {
 	/**
 	 * Get singleton instance.
 	 *
-	 * @return ASSIMYSH_Api_Messenger Shared instance.
+	 * @return ASSISTMYSHOP_Api_Messenger Shared instance.
 	 */
-	public static function get(): ASSIMYSH_Api_Messenger {
+	public static function get(): ASSISTMYSHOP_Api_Messenger {
 		if ( is_null( self::$instance ) && ! ( self::$instance instanceof self ) ) {
 			self::$instance = new self();
 		}

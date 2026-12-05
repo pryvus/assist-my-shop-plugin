@@ -1,24 +1,24 @@
 <?php
 
-class ASSIMYSH_Source
+class ASSISTMYSHOP_Source
 {
-    use ASSIMYSH_Trait_Logger;
+    use ASSISTMYSHOP_Trait_Logger;
 
     private array $_source_impls = [];
 
     public function __construct()
     {
-        $this->register_source_impl('post', new ASSIMYSH_Source_Post());
-        $this->register_source_impl('product', new ASSIMYSH_Source_Product());
-        $this->register_source_impl('order', new ASSIMYSH_Source_Order());
+        $this->register_source_impl('post', new ASSISTMYSHOP_Source_Post());
+        $this->register_source_impl('product', new ASSISTMYSHOP_Source_Product());
+        $this->register_source_impl('order', new ASSISTMYSHOP_Source_Order());
     }
 
-    private function register_source_impl(string $type, ASSIMYSH_Source_Interface $impl): void
+    private function register_source_impl(string $type, ASSISTMYSHOP_Source_Interface $impl): void
     {
         $this->_source_impls[$type] = $impl;
     }
 
-    private function get_source_impl(string $type): ?ASSIMYSH_Source_Interface
+    private function get_source_impl(string $type): ?ASSISTMYSHOP_Source_Interface
     {
         return $this->_source_impls[$type] ?? null;
     }

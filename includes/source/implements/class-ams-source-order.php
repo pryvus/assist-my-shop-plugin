@@ -4,15 +4,15 @@
  * WooCommerce Order Data Source
  * 
  * Provides order data with privacy regulation compliance.
- * Uses ASSIMYSH_Trait_Data_Privacy for handling:
+ * Uses ASSISTMYSHOP_Trait_Data_Privacy for handling:
  * - GDPR (EU/EEA)
  * - CCPA/CPRA (California)
  * - LGPD (Brazil)
  * - PIPEDA (Canada)
  */
-class ASSIMYSH_Source_Order implements ASSIMYSH_Source_Interface
+class ASSISTMYSHOP_Source_Order implements ASSISTMYSHOP_Source_Interface
 {
-    use ASSIMYSH_Trait_Data_Privacy;
+    use ASSISTMYSHOP_Trait_Data_Privacy;
     /**
      * Get total count of orders
      * @return int

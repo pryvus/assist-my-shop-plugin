@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Debug logging that uses WordPress' configured PHP error log.
  */
-trait ASSIMYSH_Trait_Logger {
+trait ASSISTMYSHOP_Trait_Logger {
     public static function enabled(): bool {
         return defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG;
     }
