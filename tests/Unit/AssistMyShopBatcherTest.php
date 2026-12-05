@@ -4,7 +4,7 @@ declare( strict_types=1 );
 
 use PHPUnit\Framework\TestCase;
 
-final class AMSBatcherTest extends TestCase {
+final class AssistMyShopBatcherTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 

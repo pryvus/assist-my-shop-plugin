@@ -3,7 +3,7 @@
  * Plugin Name: Assist My Shop
  * Plugin URI: https://assistmyshop.com
  * Description: Conversational product search for WooCommerce stores, powered by the Assist My Shop service.
- * Version: 1.1.20
+ * Version: 1.1.16
  * Author: Pryvus Inc.
  * Author URI: https://pryvus.com
  * License: GPL v2 or later
@@ -185,7 +185,7 @@ class ASSISTMYSHOP_WP_Plugin {
 		}
 
 		if ( ! function_exists( 'assistmyshop_psr0_autoloader' ) ) {
-			require_once plugin_dir_path( __FILE__ ) . 'psr0.php';
+			require_once plugin_dir_path( __FILE__ ) . 'assistmyshop-autoloader.php';
 		}
 		spl_autoload_register( 'assistmyshop_psr0_autoloader' );
 	}
@@ -205,8 +205,8 @@ class ASSISTMYSHOP_WP_Plugin {
 			return;
 		}
 
-		$chat_js  = $this->resolve_asset_path( 'assets/chat.js' );
-		$chat_css = $this->resolve_asset_path( 'assets/chat.css' );
+		$chat_js  = $this->resolve_asset_path( 'assets/assistmyshop-chat.js' );
+		$chat_css = $this->resolve_asset_path( 'assets/assistmyshop-chat.css' );
 
 		// Enqueue bundled DOMPurify (local only).
 		wp_register_script(

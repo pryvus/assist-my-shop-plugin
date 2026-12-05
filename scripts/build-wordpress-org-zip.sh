@@ -2,7 +2,7 @@
 set -euo pipefail
 
 plugin_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-plugin_version="$(sed -n 's/^ \* Version: //p' "$plugin_root/ams.php" | head -1)"
+plugin_version="$(sed -n 's/^ \* Version: //p' "$plugin_root/assistmyshop.php" | head -1)"
 output_dir="${1:-$plugin_root/dist}"
 
 if [[ $# -gt 1 ]]; then
@@ -22,7 +22,7 @@ trap 'rm -rf "$build_dir"' EXIT
 
 package_dir="$build_dir/assist-my-shop"
 mkdir -p "$package_dir"
-cp "$plugin_root/ams.php" "$plugin_root/psr0.php" "$plugin_root/readme.txt" "$package_dir/"
+cp "$plugin_root/assistmyshop.php" "$plugin_root/assistmyshop-autoloader.php" "$plugin_root/readme.txt" "$package_dir/"
 cp -R "$plugin_root/includes" "$plugin_root/templates" "$plugin_root/assets" "$plugin_root/languages" "$package_dir/"
 
 with_translations="$output_dir/assist-my-shop-$plugin_version-with-translations.zip"

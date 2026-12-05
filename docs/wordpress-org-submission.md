@@ -2,14 +2,14 @@
 
 ## Prepared package
 
-Run `scripts/build-wordpress-org-zip.sh dist`. The script reads the version from `ams.php` and creates two archives:
+Run `scripts/build-wordpress-org-zip.sh dist`. The script reads the version from `assistmyshop.php` and creates two archives:
 
 - `dist/assist-my-shop-<version>-with-translations.zip` includes the bundled `.po`, `.mo`, and `.pot` files.
 - `dist/assist-my-shop-<version>-without-translations.zip` omits the `languages` directory for WordPress.org-managed translations.
 
-Both archives contain the same top-level `assist-my-shop` plugin directory. Upload the chosen archive at https://wordpress.org/plugins/developers/add/ while signed in as the verified WordPress.org account `pryvus`. Do not upload the GitHub Actions release ZIP: it includes development files and the old release layout.
+Both archives contain the same top-level `assist-my-shop` plugin directory. The GitHub Actions release uses this build script and contains both variants. Upload the chosen archive at https://wordpress.org/plugins/developers/add/ while signed in as the verified WordPress.org account `pryvus`.
 
-The proposed WordPress.org slug is `assist-my-shop`, matching the plugin text domain and ZIP folder. Confirm the slug assigned by the Plugins Team before committing the first SVN release. The existing GitHub ZIP uses a different folder, `assist-my-shop-plugin`; stores with that version installed must not activate both copies. Plan the migration for existing stores before announcing the directory version.
+The proposed WordPress.org slug is `assist-my-shop`, matching the plugin text domain and ZIP folder. Confirm the slug assigned by the Plugins Team before committing the first SVN release. Older GitHub ZIPs used the folder `assist-my-shop-plugin` and main file `ams.php`; this package uses `assist-my-shop/assistmyshop.php`. Existing stores need an upgrade plan because WordPress identifies an installed plugin by its folder and main file path. Do not activate both copies on the same store.
 
 ## Checks completed
 

@@ -36,10 +36,10 @@ class ASSISTMYSHOP_Admin_Settings {
      * @return void Loads assets for settings and shared admin interactions.
      */
     public function enqueue_admin_assets( string $hook_suffix ): void {
-        $media_uploader_js = $this->resolve_asset_path( 'assets/admin/js/media-uploader.js' );
-        $assistmyshop_admin_js      = $this->resolve_asset_path( 'assets/admin/js/ams-admin.js' );
-        $styling_tools_js  = $this->resolve_asset_path( 'assets/admin/js/ams-styling-tools.js' );
-        $styling_tools_css = $this->resolve_asset_path( 'assets/admin/css/ams-styling-tools.css' );
+        $media_uploader_js = $this->resolve_asset_path( 'assets/admin/js/assistmyshop-media-uploader.js' );
+        $assistmyshop_admin_js      = $this->resolve_asset_path( 'assets/admin/js/assistmyshop-admin.js' );
+        $styling_tools_js  = $this->resolve_asset_path( 'assets/admin/js/assistmyshop-styling-tools.js' );
+        $styling_tools_css = $this->resolve_asset_path( 'assets/admin/css/assistmyshop-styling-tools.css' );
 
         // Enqueue the WordPress media script
         wp_enqueue_media();

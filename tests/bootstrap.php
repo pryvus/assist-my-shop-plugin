@@ -289,12 +289,12 @@ if ( ! class_exists( 'ASSISTMYSHOP_Batcher_WP' ) ) {
 	}
 }
 
-require_once __DIR__ . '/../includes/traits/trait-ams-logger.php';
-$scheduler_root = __DIR__ . '/../includes/sync/class-ams-sync-scheduler.php';
-$scheduler_impl = __DIR__ . '/../includes/sync/implements/class-ams-sync-scheduler.php';
+require_once __DIR__ . '/../includes/traits/trait-assistmyshop-logger.php';
+$scheduler_root = __DIR__ . '/../includes/sync/class-assistmyshop-sync-scheduler.php';
+$scheduler_impl = __DIR__ . '/../includes/sync/implements/class-assistmyshop-sync-scheduler.php';
 if ( file_exists( $scheduler_root ) ) {
 	require_once $scheduler_root;
 } elseif ( file_exists( $scheduler_impl ) ) {
 	require_once $scheduler_impl;
 }
-require_once __DIR__ . '/../includes/batcher/class-ams-batcher.php';
+require_once __DIR__ . '/../includes/batcher/class-assistmyshop-batcher.php';

@@ -4,7 +4,7 @@ Tags: woocommerce, product search, shopping assistant, ai search
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.20
+Stable tag: 1.1.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,27 +60,11 @@ The plugin may transmit store catalog data, chat messages, session identifiers, 
 
 == Changelog ==
 
-= 1.1.20 =
-
-* Use the full Assist My Shop prefix and migrate settings from earlier versions.
-
-= 1.1.19 =
-
-* Prefix template variables for WordPress Plugin Check.
-
-= 1.1.18 =
-
-* Use a distinctive prefix for plugin declarations, settings, actions, and asset handles.
-* Preserve settings from earlier versions during the prefix change.
-
-= 1.1.17 =
-
-* Use plugin-specific handles for the admin media script and settings page.
-
 = 1.1.16 =
 
 * Prepare WordPress.org distribution with a directory readme and WordPress-managed updates.
 * Require affirmative consent before including order personal data in synchronization.
+* Use consistent Assist My Shop identifiers and file names, with migration for earlier settings.
 
 == Upgrade Notice ==
 

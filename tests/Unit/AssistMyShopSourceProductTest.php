@@ -43,10 +43,10 @@ if ( ! function_exists( 'wc_get_product' ) ) {
 	}
 }
 
-require_once __DIR__ . '/../../includes/source/class-ams-source-interface.php';
-require_once __DIR__ . '/../../includes/source/implements/class-ams-source-product.php';
+require_once __DIR__ . '/../../includes/source/class-assistmyshop-source-interface.php';
+require_once __DIR__ . '/../../includes/source/implements/class-assistmyshop-source-product.php';
 
-final class AMSSourceProductTest extends TestCase {
+final class AssistMyShopSourceProductTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 

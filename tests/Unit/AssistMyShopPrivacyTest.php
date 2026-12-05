@@ -11,11 +11,11 @@ if ( ! class_exists( 'WC_Order' ) ) {
 	}
 }
 
-require_once __DIR__ . '/../../includes/privacy/contest/interface-ams-consent-adapter.php';
-require_once __DIR__ . '/../../includes/privacy/contest/adapters/class-ams-cookieyes-adapter.php';
-require_once __DIR__ . '/../../includes/privacy/class-ams-privacy.php';
+require_once __DIR__ . '/../../includes/privacy/contest/interface-assistmyshop-consent-adapter.php';
+require_once __DIR__ . '/../../includes/privacy/contest/adapters/class-assistmyshop-cookieyes-adapter.php';
+require_once __DIR__ . '/../../includes/privacy/class-assistmyshop-privacy.php';
 
-final class AMSPrivacyTest extends TestCase {
+final class AssistMyShopPrivacyTest extends TestCase {
 	private function manager(): ASSISTMYSHOP_Privacy {
 		return ( new ReflectionClass( ASSISTMYSHOP_Privacy::class ) )->newInstanceWithoutConstructor();
 	}
