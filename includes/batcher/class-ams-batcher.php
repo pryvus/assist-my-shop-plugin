@@ -1,28 +1,28 @@
 <?php
 
-class AMS_Batcher {
-    use Trait_AMS_Logger;
+class ASSIMYSH_Batcher {
+    use ASSIMYSH_Trait_Logger;
     
-	private const OPTION_ACTIVE_JOB = 'ams_batcher_active_job';
+	private const OPTION_ACTIVE_JOB = 'assimysh_batcher_active_job';
 	private const MAX_RETRIES = 3;
 	private const CRON_TIME_BUDGET_SECONDS = 25;
 
 	private array $_sources = [];
-	private AMS_Api_Messenger $messenger;
-	private AMS_Batcher_Queue $queue;
+	private ASSIMYSH_Api_Messenger $messenger;
+	private ASSIMYSH_Batcher_Queue $queue;
 
 	public function __construct() {
-		$this->messenger = AMS_Api_Messenger::get();
-		$this->queue = new AMS_Batcher_Queue();
+		$this->messenger = ASSIMYSH_Api_Messenger::get();
+		$this->queue = new ASSIMYSH_Batcher_Queue();
 		$this->load_sources();
 	}
 
 	private function load_sources(): void {
-		$wc_batcher = new AMS_Batcher_WC();
+		$wc_batcher = new ASSIMYSH_Batcher_WC();
         if ( $wc_batcher->is_enabled() ) {
             $this->_sources[] = $wc_batcher;
         }
-        $wp_batcher = new AMS_Batcher_WP();
+        $wp_batcher = new ASSIMYSH_Batcher_WP();
         if ( $wp_batcher->is_enabled() ) {
             $this->_sources[] = $wp_batcher;
         }
@@ -33,14 +33,14 @@ class AMS_Batcher {
 		return is_array( $active_job ) && ! empty( $active_job['uid'] );
 	}
 
-	public function enqueue_request( AMS_Sync_Request $request ): string {
+	public function enqueue_request( ASSIMYSH_Sync_Request $request ): string {
 		$request_data = $request->to_array();
 		$request_data['type_totals'] = isset( $request_data['type_totals'] ) && is_array( $request_data['type_totals'] )
 			? $request_data['type_totals']
 			: [];
 
 		$request_id = $this->queue->enqueue( $request_data );
-		AMS_Sync_Scheduler::schedule_single_queue_run( 5 );
+		ASSIMYSH_Sync_Scheduler::schedule_single_queue_run( 5 );
 		return $request_id;
 	}
 
@@ -101,7 +101,7 @@ class AMS_Batcher {
 
 		$pending = $this->get_queue_size();
 		if ( $pending > 0 ) {
-			AMS_Sync_Scheduler::schedule_single_queue_run( 5 );
+			ASSIMYSH_Sync_Scheduler::schedule_single_queue_run( 5 );
 		}
 
 		$result['pending_queue_count'] = $pending;
@@ -160,7 +160,7 @@ class AMS_Batcher {
 	private function build_request_context( array $request ): array {
 		$request = $this->normalize_runtime_request( $request );
 
-		$request_object = new AMS_Sync_Request(
+		$request_object = new ASSIMYSH_Sync_Request(
 			mode: $request['mode'],
 			types: $request['types'],
 			ids: $request['ids'],
@@ -274,7 +274,7 @@ class AMS_Batcher {
 			return null;
 		}
 
-		update_option( 'ams_last_sync', current_time( 'mysql' ) );
+		update_option( 'assimysh_last_sync', current_time( 'mysql' ) );
 		$extra = [];
 		if ( $message !== '' ) {
 			$extra['message'] = $message;
@@ -306,7 +306,7 @@ class AMS_Batcher {
 		$this->queue->mark_failed( $request, $result );
 	}
 
-	private function find_source_for_type( string $type ): ?AMS_Batcher_Interface {
+	private function find_source_for_type( string $type ): ?ASSIMYSH_Batcher_Interface {
 		foreach ( $this->_sources as $source ) {
 			if ( $source->supports_type( $type ) ) {
 				return $source;
@@ -322,7 +322,7 @@ class AMS_Batcher {
 			: [];
 
 		if ( empty( $types ) ) {
-			$types = get_option( 'ams_post_types', [] );
+			$types = get_option( 'assimysh_post_types', [] );
 			$types = is_array( $types ) ? array_values( array_filter( $types, 'is_string' ) ) : [];
 		}
 
@@ -392,7 +392,7 @@ class AMS_Batcher {
 			return $this->build_progress_from_request( $queue[0], false );
 		}
 
-		$legacy_progress = get_option( 'ams_sync_progress', null );
+		$legacy_progress = get_option( 'assimysh_sync_progress', null );
 		return is_array( $legacy_progress ) ? $legacy_progress : null;
 	}
 
@@ -457,7 +457,7 @@ class AMS_Batcher {
 			return $type_totals;
 		}
 
-		$request_object = new AMS_Sync_Request(
+		$request_object = new ASSIMYSH_Sync_Request(
 			mode: (string) ( $request['mode'] ?? 'full' ),
 			types: $types,
 			ids: isset( $request['ids'] ) && is_array( $request['ids'] ) ? array_values( array_map( 'intval', $request['ids'] ) ) : [],
@@ -480,7 +480,7 @@ class AMS_Batcher {
 
 	private function get_cron_time_budget_seconds(): int {
 		$default = self::CRON_TIME_BUDGET_SECONDS;
-		$value = apply_filters( 'ams_sync_cron_time_budget_seconds', $default );
+		$value = apply_filters( 'assimysh_sync_cron_time_budget_seconds', $default );
 		return max( 5, (int) $value );
 	}
 
@@ -489,6 +489,6 @@ class AMS_Batcher {
 			return wp_generate_uuid4();
 		}
 
-		return uniqid( 'ams_batch_', true );
+		return uniqid( 'assimysh_batch_', true );
 	}
 }

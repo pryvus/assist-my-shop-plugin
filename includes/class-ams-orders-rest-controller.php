@@ -8,12 +8,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * REST controller for the /orders/lookup endpoint consumed by the SaaS.
  *
  * Authenticates inbound requests via HMAC-SHA256 over the raw body, using the
- * store's `ams_api_key` as the shared secret. Responses are signed with the
+ * store's `assimysh_api_key` as the shared secret. Responses are signed with the
  * same scheme so the SaaS PluginClient can verify them.
  */
-class AMS_Orders_Rest_Controller {
+class ASSIMYSH_Orders_Rest_Controller {
 
-	use Trait_AMS_Logger;
+	use ASSIMYSH_Trait_Logger;
 
 	private const REST_NAMESPACE = 'woo-ai/v1';
 	private const ROUTE          = '/orders/lookup';
@@ -54,7 +54,7 @@ class AMS_Orders_Rest_Controller {
 	 * @return WP_REST_Response Signed response.
 	 */
 	public function handle_lookup( WP_REST_Request $request ): WP_REST_Response {
-		$api_key = (string) get_option( 'ams_api_key', '' );
+		$api_key = (string) get_option( 'assimysh_api_key', '' );
 		if ( $api_key === '' ) {
 			return $this->signed_response( [ 'status' => 'unavailable' ], $api_key, 503 );
 		}
@@ -123,7 +123,7 @@ class AMS_Orders_Rest_Controller {
 			return false;
 		}
 
-		$nonce_cache_key = 'ams_hmac_nonce_' . hash( 'sha256', $nonce . '|' . $api_key );
+		$nonce_cache_key = 'assimysh_hmac_nonce_' . hash( 'sha256', $nonce . '|' . $api_key );
 		if ( get_transient( $nonce_cache_key ) !== false ) {
 			return false;
 		}

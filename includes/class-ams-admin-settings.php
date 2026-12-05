@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Admin settings controller for plugin configuration pages.
  */
-class AMS_Admin_Settings {
+class ASSIMYSH_Admin_Settings {
 
     /**
      * Registered styling options and sanitizer callbacks.
@@ -26,7 +26,7 @@ class AMS_Admin_Settings {
 
 		add_action( 'admin_menu', [ $this, 'add_admin_menu' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
-        add_action( 'wp_ajax_ams_check_connection', [ $this, 'handle_connection_check' ] );
+        add_action( 'wp_ajax_assimysh_check_connection', [ $this, 'handle_connection_check' ] );
 	}
 
     /**
@@ -37,7 +37,7 @@ class AMS_Admin_Settings {
      */
     public function enqueue_admin_assets( string $hook_suffix ): void {
         $media_uploader_js = $this->resolve_asset_path( 'assets/admin/js/media-uploader.js' );
-        $ams_admin_js      = $this->resolve_asset_path( 'assets/admin/js/ams-admin.js' );
+        $assimysh_admin_js      = $this->resolve_asset_path( 'assets/admin/js/ams-admin.js' );
         $styling_tools_js  = $this->resolve_asset_path( 'assets/admin/js/ams-styling-tools.js' );
         $styling_tools_css = $this->resolve_asset_path( 'assets/admin/css/ams-styling-tools.css' );
 
@@ -45,7 +45,7 @@ class AMS_Admin_Settings {
         wp_enqueue_media();
         wp_enqueue_script(
             'assistmyshop-media-upload',
-            AMS_URL . $media_uploader_js,
+            ASSIMYSH_URL . $media_uploader_js,
             array( 'jquery' ),
             (string) $this->get_asset_version( $media_uploader_js ),
             true
@@ -53,16 +53,16 @@ class AMS_Admin_Settings {
 
         // Enqueue admin helper script for sync UI and localize data
         wp_enqueue_script(
-            'ams-admin',
-            AMS_URL . $ams_admin_js,
+            'assimysh-admin',
+            ASSIMYSH_URL . $assimysh_admin_js,
             array( 'jquery' ),
-            (string) $this->get_asset_version( $ams_admin_js ),
+            (string) $this->get_asset_version( $assimysh_admin_js ),
             true
         );
 
-        wp_localize_script( 'ams-admin', 'AmsAdmin', [
+        wp_localize_script( 'assimysh-admin', 'AssimyshAdmin', [
             'ajax_url' => admin_url( 'admin-ajax.php' ),
-            'nonce'    => wp_create_nonce( 'ams_sync' ),
+            'nonce'    => wp_create_nonce( 'assimysh_sync' ),
             'i18n'     => [
                 'connected'             => __( 'Connected', 'assist-my-shop' ),
                 'not_connected'         => __( 'Not connected', 'assist-my-shop' ),
@@ -97,21 +97,21 @@ class AMS_Admin_Settings {
 
         if ( 'settings_page_assistmyshop-settings' === $hook_suffix ) {
             wp_enqueue_style(
-                'ams-styling-tools',
-                AMS_URL . $styling_tools_css,
+                'assimysh-styling-tools',
+                ASSIMYSH_URL . $styling_tools_css,
                 [],
                 (string) $this->get_asset_version( $styling_tools_css )
             );
 
             wp_enqueue_script(
-                'ams-styling-tools',
-                AMS_URL . $styling_tools_js,
+                'assimysh-styling-tools',
+                ASSIMYSH_URL . $styling_tools_js,
                 [],
                 (string) $this->get_asset_version( $styling_tools_js ),
                 true
             );
 
-            wp_localize_script( 'ams-styling-tools', 'AmsStylingTools', [
+            wp_localize_script( 'assimysh-styling-tools', 'AssimyshStylingTools', [
                 'hello_prompt' => __( 'Hello! How can I help you today?', 'assist-my-shop' ),
                 'presets'      => $this->get_style_presets(),
             ] );
@@ -130,7 +130,7 @@ class AMS_Admin_Settings {
         }
 
         $min_path = preg_replace( '/\.(js|css)$/', '.min.$1', $relative_path );
-        if ( is_string( $min_path ) && file_exists( AMS_PATH . $min_path ) ) {
+        if ( is_string( $min_path ) && file_exists( ASSIMYSH_PATH . $min_path ) ) {
             return $min_path;
         }
 
@@ -144,7 +144,7 @@ class AMS_Admin_Settings {
      * @return int Asset version value.
      */
     private function get_asset_version( string $relative_path ): int {
-        $full_path = AMS_PATH . $relative_path;
+        $full_path = ASSIMYSH_PATH . $relative_path;
         if ( file_exists( $full_path ) ) {
             return (int) filemtime( $full_path );
         }
@@ -184,7 +184,7 @@ class AMS_Admin_Settings {
         // Handle form submissions with nonce and capability checks
         if ( isset( $_POST['submit'] ) ) {
             // Verify nonce (will die with message on failure)
-            check_admin_referer( 'ams_save_settings', 'ams_settings_nonce' );
+            check_admin_referer( 'assimysh_save_settings', 'assimysh_settings_nonce' );
 
             // Verify user capability
             if ( ! current_user_can( 'manage_options' ) ) {
@@ -198,9 +198,9 @@ class AMS_Admin_Settings {
 		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
 
 		// Get current values
-		$api_key             = get_option( 'ams_api_key', '' );
-		$enabled             = get_option( 'ams_enabled', '1' );
-		$selected_post_types = get_option( 'ams_post_types', [ 'product' ] );
+		$api_key             = get_option( 'assimysh_api_key', '' );
+		$enabled             = get_option( 'assimysh_enabled', '1' );
+		$selected_post_types = get_option( 'assimysh_post_types', [ 'product' ] );
 
 		// Get available post types
 		$available_post_types = get_post_types( [ 'public' => true ], 'objects' );
@@ -208,7 +208,7 @@ class AMS_Admin_Settings {
 		unset( $available_post_types['attachment'] );
 
 		// Get styling options
-		extract(AMS_WP_Plugin::get_style_options());
+		extract(ASSIMYSH_WP_Plugin::get_style_options());
 
 		?>
 		<div class="wrap">
@@ -224,9 +224,9 @@ class AMS_Admin_Settings {
 
 			<?php
             if ( $current_tab === 'general' ) {
-			    include AMS_PATH . '/templates/admin/admin-general-settings.php';
+			    include ASSIMYSH_PATH . '/templates/admin/admin-general-settings.php';
             } elseif ( $current_tab === 'styling' ) {
-                include AMS_PATH . '/templates/admin/admin-styling-settings.php';
+                include ASSIMYSH_PATH . '/templates/admin/admin-styling-settings.php';
 			}
             ?>
 		</div>
@@ -240,16 +240,16 @@ class AMS_Admin_Settings {
      * @return void Outputs HTML for image preview and controls.
      */
     private function output_photo_icon_field() {
-        $media_id = get_option( 'ams_photo_icon' );
+        $media_id = get_option( 'assimysh_photo_icon' );
         $media_url = $media_id ? wp_get_attachment_url( $media_id ) : '';
         ?>
-        <input type="hidden" id="ams_photo_icon" name="ams_photo_icon" value="<?php echo esc_attr( $media_id ); ?>" class="custom_media_url" />
-        <img id="ams_photo_image_preview"
+        <input type="hidden" id="assimysh_photo_icon" name="assimysh_photo_icon" value="<?php echo esc_attr( $media_id ); ?>" class="custom_media_url" />
+        <img id="assimysh_photo_image_preview"
              src="<?php echo esc_attr( $media_url ); ?>"
              class="ams-photo-image-preview <?php echo $media_id ? '' : 'is-hidden'; ?>"
         />
-        <button class="button ams_photo_media_upload"><?php esc_html_e( 'Upload Image', 'assist-my-shop' ); ?></button>
-        <button class="button ams_photo_media_remove"
+        <button class="button assimysh_photo_media_upload"><?php esc_html_e( 'Upload Image', 'assist-my-shop' ); ?></button>
+        <button class="button assimysh_photo_media_remove"
                 class="<?php echo $media_id ? '' : 'is-hidden'; ?>"><?php esc_html_e( 'Remove Image', 'assist-my-shop' ); ?></button>
         <?php
     }
@@ -295,23 +295,23 @@ class AMS_Admin_Settings {
      * @return void Updates API key, enable flag and synced post types.
      */
     private function update_general_options( array $POST ) {
-        update_option( 'ams_api_key', sanitize_text_field( $POST['api_key'] ) );
-        update_option( 'ams_enabled', isset( $POST['enabled'] ) ? '1' : '0' );
+        update_option( 'assimysh_api_key', sanitize_text_field( $POST['api_key'] ) );
+        update_option( 'assimysh_enabled', isset( $POST['enabled'] ) ? '1' : '0' );
         // Always use OpenAI (ChatGPT)
-        update_option( 'ams_ai_model', 'openai' );
+        update_option( 'assimysh_ai_model', 'openai' );
 
         // Handle post types selection
         $selected_post_types = isset( $POST['post_types'] )
                 ? array_map( 'sanitize_text_field', $POST['post_types'] )
                 : [];
-        update_option( 'ams_post_types', $selected_post_types );
+        update_option( 'assimysh_post_types', $selected_post_types );
 
         // Sync engine selection.
         $engine = 'batcher';
         if ( isset( $POST['sync_engine'] ) && $POST['sync_engine'] === 'action_scheduler' ) {
             $engine = 'action_scheduler';
         }
-        update_option( 'ams_sync_engine', $engine );
+        update_option( 'assimysh_sync_engine', $engine );
     }
 
     /**
@@ -341,23 +341,23 @@ class AMS_Admin_Settings {
      */
     private function set_global_styling_options(): void {
         $this->global_styling_options = [
-            [ 'ams_primary_gradient_start', 'sanitize_hex_color' ],
-            [ 'ams_primary_gradient_end', 'sanitize_hex_color' ],
-            [ 'ams_primary_gradient_color', 'sanitize_hex_color' ],
-            [ 'ams_primary_color', 'sanitize_hex_color' ],
-            [ 'ams_primary_hover', 'sanitize_hex_color' ],
-            [ 'ams_secondary_color', 'sanitize_hex_color' ],
-            [ 'ams_text_primary', 'sanitize_hex_color' ],
-            [ 'ams_text_secondary', 'sanitize_hex_color' ],
-            [ 'ams_text_light', 'sanitize_hex_color' ],
-            [ 'ams_background', 'sanitize_hex_color' ],
-            [ 'ams_background_light', 'sanitize_hex_color' ],
-            [ 'ams_border_color', 'sanitize_hex_color' ],
-            [ 'ams_border_light', 'sanitize_hex_color' ],
-            [ 'ams_photo_icon', 'sanitize_text_field' ],
-            [ 'ams_assistant_name', 'sanitize_text_field' ],
-            [ 'ams_chat_title', 'sanitize_text_field' ],
-            [ 'ams_widget_title_color', 'sanitize_hex_color' ]
+            [ 'assimysh_primary_gradient_start', 'sanitize_hex_color' ],
+            [ 'assimysh_primary_gradient_end', 'sanitize_hex_color' ],
+            [ 'assimysh_primary_gradient_color', 'sanitize_hex_color' ],
+            [ 'assimysh_primary_color', 'sanitize_hex_color' ],
+            [ 'assimysh_primary_hover', 'sanitize_hex_color' ],
+            [ 'assimysh_secondary_color', 'sanitize_hex_color' ],
+            [ 'assimysh_text_primary', 'sanitize_hex_color' ],
+            [ 'assimysh_text_secondary', 'sanitize_hex_color' ],
+            [ 'assimysh_text_light', 'sanitize_hex_color' ],
+            [ 'assimysh_background', 'sanitize_hex_color' ],
+            [ 'assimysh_background_light', 'sanitize_hex_color' ],
+            [ 'assimysh_border_color', 'sanitize_hex_color' ],
+            [ 'assimysh_border_light', 'sanitize_hex_color' ],
+            [ 'assimysh_photo_icon', 'sanitize_text_field' ],
+            [ 'assimysh_assistant_name', 'sanitize_text_field' ],
+            [ 'assimysh_chat_title', 'sanitize_text_field' ],
+            [ 'assimysh_widget_title_color', 'sanitize_hex_color' ]
         ];
     }
 
@@ -369,68 +369,68 @@ class AMS_Admin_Settings {
     private function get_style_presets(): array {
         return [
             'light' => [
-                'ams_widget_title_color'    => '#ffffff',
-                'ams_primary_gradient_start'=> '#667eea',
-                'ams_primary_gradient_end'  => '#764ba2',
-                'ams_primary_gradient_color'=> '#ffffff',
-                'ams_primary_color'         => '#764ba2',
-                'ams_primary_hover'         => '#6769cb',
-                'ams_secondary_color'       => '#6769cb',
-                'ams_text_primary'          => '#333333',
-                'ams_text_secondary'        => '#666666',
-                'ams_text_light'            => '#999999',
-                'ams_background'            => '#ffffff',
-                'ams_background_light'      => '#f8f9fa',
-                'ams_border_color'          => '#e0e0e0',
-                'ams_border_light'          => '#dddddd',
+                'assimysh_widget_title_color'    => '#ffffff',
+                'assimysh_primary_gradient_start'=> '#667eea',
+                'assimysh_primary_gradient_end'  => '#764ba2',
+                'assimysh_primary_gradient_color'=> '#ffffff',
+                'assimysh_primary_color'         => '#764ba2',
+                'assimysh_primary_hover'         => '#6769cb',
+                'assimysh_secondary_color'       => '#6769cb',
+                'assimysh_text_primary'          => '#333333',
+                'assimysh_text_secondary'        => '#666666',
+                'assimysh_text_light'            => '#999999',
+                'assimysh_background'            => '#ffffff',
+                'assimysh_background_light'      => '#f8f9fa',
+                'assimysh_border_color'          => '#e0e0e0',
+                'assimysh_border_light'          => '#dddddd',
             ],
             'dark' => [
-                'ams_widget_title_color'    => '#ffffff',
-                'ams_primary_gradient_start'=> '#7b2ff7',
-                'ams_primary_gradient_end'  => '#f107a3',
-                'ams_primary_gradient_color'=> '#fefcff',
-                'ams_primary_color'         => '#b144ff',
-                'ams_primary_hover'         => '#cc66ff',
-                'ams_secondary_color'       => '#6f59d9',
-                'ams_text_primary'          => '#efe9ff',
-                'ams_text_secondary'        => '#c2b7dc',
-                'ams_text_light'            => '#9788bd',
-                'ams_background'            => '#16052f',
-                'ams_background_light'      => '#22103d',
-                'ams_border_color'          => '#5e3f8f',
-                'ams_border_light'          => '#7d61b0',
+                'assimysh_widget_title_color'    => '#ffffff',
+                'assimysh_primary_gradient_start'=> '#7b2ff7',
+                'assimysh_primary_gradient_end'  => '#f107a3',
+                'assimysh_primary_gradient_color'=> '#fefcff',
+                'assimysh_primary_color'         => '#b144ff',
+                'assimysh_primary_hover'         => '#cc66ff',
+                'assimysh_secondary_color'       => '#6f59d9',
+                'assimysh_text_primary'          => '#efe9ff',
+                'assimysh_text_secondary'        => '#c2b7dc',
+                'assimysh_text_light'            => '#9788bd',
+                'assimysh_background'            => '#16052f',
+                'assimysh_background_light'      => '#22103d',
+                'assimysh_border_color'          => '#5e3f8f',
+                'assimysh_border_light'          => '#7d61b0',
             ],
             'warm_pastel' => [
-                'ams_widget_title_color'    => '#ffffff',
-                'ams_primary_gradient_start'=> '#d57a8c',
-                'ams_primary_gradient_end'  => '#c9875e',
-                'ams_primary_gradient_color'=> '#ffffff',
-                'ams_primary_color'         => '#bc6b53',
-                'ams_primary_hover'         => '#a95a45',
-                'ams_secondary_color'       => '#b8899f',
-                'ams_text_primary'          => '#2f2521',
-                'ams_text_secondary'        => '#5b4b45',
-                'ams_text_light'            => '#8a7a73',
-                'ams_background'            => '#fff8f3',
-                'ams_background_light'      => '#f7e5db',
-                'ams_border_color'          => '#e2c6b8',
-                'ams_border_light'          => '#edd8cd',
+                'assimysh_widget_title_color'    => '#ffffff',
+                'assimysh_primary_gradient_start'=> '#d57a8c',
+                'assimysh_primary_gradient_end'  => '#c9875e',
+                'assimysh_primary_gradient_color'=> '#ffffff',
+                'assimysh_primary_color'         => '#bc6b53',
+                'assimysh_primary_hover'         => '#a95a45',
+                'assimysh_secondary_color'       => '#b8899f',
+                'assimysh_text_primary'          => '#2f2521',
+                'assimysh_text_secondary'        => '#5b4b45',
+                'assimysh_text_light'            => '#8a7a73',
+                'assimysh_background'            => '#fff8f3',
+                'assimysh_background_light'      => '#f7e5db',
+                'assimysh_border_color'          => '#e2c6b8',
+                'assimysh_border_light'          => '#edd8cd',
             ],
             'clean' => [
-                'ams_widget_title_color'    => '#ffffff',
-                'ams_primary_gradient_start'=> '#1f7ae0',
-                'ams_primary_gradient_end'  => '#24b3ff',
-                'ams_primary_gradient_color'=> '#ffffff',
-                'ams_primary_color'         => '#1889eb',
-                'ams_primary_hover'         => '#0f76ce',
-                'ams_secondary_color'       => '#23a8f6',
-                'ams_text_primary'          => '#1f2937',
-                'ams_text_secondary'        => '#4b5563',
-                'ams_text_light'            => '#9ca3af',
-                'ams_background'            => '#ffffff',
-                'ams_background_light'      => '#f4f9ff',
-                'ams_border_color'          => '#d5e6f7',
-                'ams_border_light'          => '#e7f0fa',
+                'assimysh_widget_title_color'    => '#ffffff',
+                'assimysh_primary_gradient_start'=> '#1f7ae0',
+                'assimysh_primary_gradient_end'  => '#24b3ff',
+                'assimysh_primary_gradient_color'=> '#ffffff',
+                'assimysh_primary_color'         => '#1889eb',
+                'assimysh_primary_hover'         => '#0f76ce',
+                'assimysh_secondary_color'       => '#23a8f6',
+                'assimysh_text_primary'          => '#1f2937',
+                'assimysh_text_secondary'        => '#4b5563',
+                'assimysh_text_light'            => '#9ca3af',
+                'assimysh_background'            => '#ffffff',
+                'assimysh_background_light'      => '#f4f9ff',
+                'assimysh_border_color'          => '#d5e6f7',
+                'assimysh_border_light'          => '#e7f0fa',
             ],
         ];
     }
@@ -441,14 +441,14 @@ class AMS_Admin_Settings {
      * @return void Sends JSON response with connectivity status.
      */
     public function handle_connection_check(): void {
-        check_ajax_referer( 'ams_sync', 'nonce' );
+        check_ajax_referer( 'assimysh_sync', 'nonce' );
 
         if ( ! current_user_can( 'manage_options' ) ) {
             wp_send_json_error( [ 'message' => __( 'Insufficient permissions', 'assist-my-shop' ) ], 403 );
         }
 
         $force_refresh = ! empty( $_POST['refresh'] );
-        $result = AMS_Api_Messenger::get()->get_store_status_snapshot( $force_refresh );
+        $result = ASSIMYSH_Api_Messenger::get()->get_store_status_snapshot( $force_refresh );
         wp_send_json_success( [
             'connected' => ! empty( $result['success'] ),
             'message'   => $result['message'] ?? '',

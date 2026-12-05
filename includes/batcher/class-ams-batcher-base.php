@@ -1,10 +1,10 @@
 <?php
 
-abstract class AMS_Batcher_Base implements AMS_Batcher_Interface
+abstract class ASSIMYSH_Batcher_Base implements ASSIMYSH_Batcher_Interface
 {
 
-    use Trait_AMS_Logger;
-    use Trait_AMS_Sync_Enabled_Types;
+    use ASSIMYSH_Trait_Logger;
+    use ASSIMYSH_Trait_Sync_Enabled_Types;
 
     private array $_enabled_types = [];
     private int $_batch_size = 50;
@@ -29,7 +29,7 @@ abstract class AMS_Batcher_Base implements AMS_Batcher_Interface
         return in_array( $type, $this->_enabled_types, true ) && in_array( $type, $this->_handled_types, true );
     }
 
-    public function set_batch_context( AMS_Sync_Request $request ): void
+    public function set_batch_context( ASSIMYSH_Sync_Request $request ): void
     {
         $types = array_values( array_filter( $request->get_types(), 'is_string' ) );
         $reason = $request->get_reason();
@@ -74,7 +74,7 @@ abstract class AMS_Batcher_Base implements AMS_Batcher_Interface
         return $this->_is_partial;
     }
 
-    protected function get_ids_for_type( AMS_Sync_Request $request, string $type ): array
+    protected function get_ids_for_type( ASSIMYSH_Sync_Request $request, string $type ): array
     {
         if ( ! $this->is_partial() || ! $this->supports_type( $type ) ) {
             return [];

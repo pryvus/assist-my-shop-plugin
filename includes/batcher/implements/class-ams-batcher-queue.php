@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class AMS_Batcher_Queue {
-	private const OPTION_QUEUE = 'ams_batcher_queue';
-	private const OPTION_FAILED_QUEUE = 'ams_batcher_failed_queue';
+class ASSIMYSH_Batcher_Queue {
+	private const OPTION_QUEUE = 'assimysh_batcher_queue';
+	private const OPTION_FAILED_QUEUE = 'assimysh_batcher_failed_queue';
 
 	public function enqueue( array $request ): string {
 		$normalized = $this->normalize_request( $request );
@@ -90,7 +90,7 @@ class AMS_Batcher_Queue {
 		$mode = isset( $request['mode'] ) && is_string( $request['mode'] ) ? $request['mode'] : 'full';
 		$types = isset( $request['types'] ) && is_array( $request['types'] ) ? array_values( array_filter( $request['types'], 'is_string' ) ) : [];
 		if ( empty( $types ) ) {
-			$types = get_option( 'ams_post_types', [] );
+			$types = get_option( 'assimysh_post_types', [] );
 			$types = is_array( $types ) ? array_values( array_filter( $types, 'is_string' ) ) : [];
 		}
 
@@ -122,6 +122,6 @@ class AMS_Batcher_Queue {
 			return wp_generate_uuid4();
 		}
 
-		return uniqid( 'ams_sync_', true );
+		return uniqid( 'assimysh_sync_', true );
 	}
 }

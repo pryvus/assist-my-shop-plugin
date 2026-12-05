@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <form method="post" action="">
-	<?php wp_nonce_field( 'ams_save_settings', 'ams_settings_nonce' ); ?>
+	<?php wp_nonce_field( 'assimysh_save_settings', 'assimysh_settings_nonce' ); ?>
 	<input type="hidden" name="tab" value="styling">
 	<p><?php esc_html_e( 'Customize the appearance of your AI chat widget to match your brand.', 'assist-my-shop' ); ?></p>
 	<h2><?php esc_html_e( 'Chat Widget Styling', 'assist-my-shop' ); ?></h2>
@@ -30,14 +30,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<tr>
 			<th><?php esc_html_e( 'Assistant\'s Name', 'assist-my-shop' ); ?></th>
 			<td>
-				<?php $this->output_text_field( 'ams_assistant_name' ); ?>
+				<?php $this->output_text_field( 'assimysh_assistant_name' ); ?>
 				<p class="description"><?php esc_html_e( 'Set assistant\'s name for the intro chat message.', 'assist-my-shop' ); ?></p>
 			</td>
 		</tr>
 		<tr>
 			<th><?php esc_html_e( 'Widget Title', 'assist-my-shop' ); ?></th>
 			<td>
-				<?php $this->output_text_field( 'ams_chat_title' ); ?>
+				<?php $this->output_text_field( 'assimysh_chat_title' ); ?>
 				<p class="description"><?php esc_html_e( 'Set chat widget title (visible if photo icon is not set)', 'assist-my-shop' ); ?></p>
 			</td>
 		</tr>
@@ -150,20 +150,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 			<?php
 			$hidden_colors = [
-				'ams_widget_title_color'     => $ams_widget_title_color,
-				'ams_primary_gradient_start' => $primary_gradient_start,
-				'ams_primary_gradient_end'   => $primary_gradient_end,
-				'ams_primary_gradient_color' => $primary_gradient_color,
-				'ams_primary_color'          => $primary_color,
-				'ams_primary_hover'          => $primary_hover,
-				'ams_secondary_color'        => $secondary_color,
-				'ams_text_primary'           => $text_primary,
-				'ams_text_secondary'         => $text_secondary,
-				'ams_text_light'             => $text_light,
-				'ams_background'             => $background,
-				'ams_background_light'       => $background_light,
-				'ams_border_color'           => $border_color,
-				'ams_border_light'           => $border_light,
+				'assimysh_widget_title_color'     => $assimysh_widget_title_color,
+				'assimysh_primary_gradient_start' => $primary_gradient_start,
+				'assimysh_primary_gradient_end'   => $primary_gradient_end,
+				'assimysh_primary_gradient_color' => $primary_gradient_color,
+				'assimysh_primary_color'          => $primary_color,
+				'assimysh_primary_hover'          => $primary_hover,
+				'assimysh_secondary_color'        => $secondary_color,
+				'assimysh_text_primary'           => $text_primary,
+				'assimysh_text_secondary'         => $text_secondary,
+				'assimysh_text_light'             => $text_light,
+				'assimysh_background'             => $background,
+				'assimysh_background_light'       => $background_light,
+				'assimysh_border_color'           => $border_color,
+				'assimysh_border_light'           => $border_light,
 			];
 			foreach ( $hidden_colors as $name => $value ) : ?>
 				<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">

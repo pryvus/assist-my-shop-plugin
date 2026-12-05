@@ -8,31 +8,31 @@ final class AMSBatcherTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$GLOBALS['ams_test_wp_options'] = [];
-		$GLOBALS['ams_test_wp_options']['ams_api_key'] = 'test-api-key';
-		$GLOBALS['ams_test_wp_scheduled_events'] = [];
-		$GLOBALS['ams_test_wp_filters'] = [];
+		$GLOBALS['assimysh_test_wp_options'] = [];
+		$GLOBALS['assimysh_test_wp_options']['assimysh_api_key'] = 'test-api-key';
+		$GLOBALS['assimysh_test_wp_scheduled_events'] = [];
+		$GLOBALS['assimysh_test_wp_filters'] = [];
 
-		AMS_Api_Messenger::$mock_responses = [];
-		AMS_Api_Messenger::$requests = [];
-		AMS_Batcher_Queue::$queued = [];
-		AMS_Batcher_Queue::$failed = [];
-		AMS_Batcher_Queue::$requeued = [];
+		ASSIMYSH_Api_Messenger::$mock_responses = [];
+		ASSIMYSH_Api_Messenger::$requests = [];
+		ASSIMYSH_Batcher_Queue::$queued = [];
+		ASSIMYSH_Batcher_Queue::$failed = [];
+		ASSIMYSH_Batcher_Queue::$requeued = [];
 
-		AMS_Batcher_WC::$enabled = true;
-		AMS_Batcher_WC::$supported_types = [ 'product' ];
-		AMS_Batcher_WC::$count_by_type = [];
-		AMS_Batcher_WC::$chunks = [];
+		ASSIMYSH_Batcher_WC::$enabled = true;
+		ASSIMYSH_Batcher_WC::$supported_types = [ 'product' ];
+		ASSIMYSH_Batcher_WC::$count_by_type = [];
+		ASSIMYSH_Batcher_WC::$chunks = [];
 
-		AMS_Batcher_WP::$enabled = false;
+		ASSIMYSH_Batcher_WP::$enabled = false;
 	}
 
 	public function test_do_batch_returns_busy_when_active_job_exists(): void {
-		$GLOBALS['ams_test_wp_options']['ams_batcher_active_job'] = [
+		$GLOBALS['assimysh_test_wp_options']['assimysh_batcher_active_job'] = [
 			'uid' => 'active-uid-1',
 		];
 
-		$batcher = new AMS_Batcher();
+		$batcher = new ASSIMYSH_Batcher();
 		$result = $batcher->do_batch();
 
 		$this->assertFalse( $result['success'] );
@@ -41,7 +41,7 @@ final class AMSBatcherTest extends TestCase {
 	}
 
 	public function test_do_batch_returns_idle_when_queue_is_empty(): void {
-		$batcher = new AMS_Batcher();
+		$batcher = new ASSIMYSH_Batcher();
 		$result = $batcher->do_batch();
 
 		$this->assertTrue( $result['success'] );
@@ -50,7 +50,7 @@ final class AMSBatcherTest extends TestCase {
 	}
 
 	public function test_do_batch_requeues_failed_request_with_backoff(): void {
-		AMS_Batcher_Queue::$queued[] = [
+		ASSIMYSH_Batcher_Queue::$queued[] = [
 			'request_id'   => 'req-1',
 			'created_at'   => time(),
 			'mode'         => 'full',
@@ -65,16 +65,16 @@ final class AMSBatcherTest extends TestCase {
 			'type_totals'  => [],
 		];
 
-		AMS_Batcher_WC::$count_by_type = [ 'product' => 1 ];
-		AMS_Batcher_WC::$chunks = [
+		ASSIMYSH_Batcher_WC::$count_by_type = [ 'product' => 1 ];
+		ASSIMYSH_Batcher_WC::$chunks = [
 			'product:0:10' => [ [ 'id' => 123 ] ],
 		];
 
-		AMS_Api_Messenger::$mock_responses = [
+		ASSIMYSH_Api_Messenger::$mock_responses = [
 			[ 'success' => false, 'error' => 'api fail' ],
 		];
 
-		$batcher = new AMS_Batcher();
+		$batcher = new ASSIMYSH_Batcher();
 		$before = time();
 		$result = $batcher->do_batch();
 		$after = time();
@@ -82,24 +82,24 @@ final class AMSBatcherTest extends TestCase {
 		$this->assertFalse( $result['success'] );
 		$this->assertSame( 'failed', $result['status'] );
 		$this->assertSame( 1, $result['pending_queue_count'] );
-		$this->assertCount( 1, AMS_Batcher_Queue::$requeued );
-		$this->assertSame( false, AMS_Batcher_Queue::$requeued[0]['front'] );
+		$this->assertCount( 1, ASSIMYSH_Batcher_Queue::$requeued );
+		$this->assertSame( false, ASSIMYSH_Batcher_Queue::$requeued[0]['front'] );
 
-		$requeued = AMS_Batcher_Queue::$requeued[0]['request'];
+		$requeued = ASSIMYSH_Batcher_Queue::$requeued[0]['request'];
 		$this->assertSame( 1, (int) $requeued['attempts'] );
 		$this->assertGreaterThanOrEqual( $before + 30, (int) $requeued['next_run_at'] );
 		$this->assertLessThanOrEqual( $after + 30, (int) $requeued['next_run_at'] );
 
-		$this->assertNotEmpty( $GLOBALS['ams_test_wp_scheduled_events'] );
+		$this->assertNotEmpty( $GLOBALS['assimysh_test_wp_scheduled_events'] );
 		$hooks = array_map(
 			static fn ( array $event ): string => (string) ( $event['hook'] ?? '' ),
-			$GLOBALS['ams_test_wp_scheduled_events']
+			$GLOBALS['assimysh_test_wp_scheduled_events']
 		);
-		$this->assertContains( 'ams_sync_process_queue', $hooks );
+		$this->assertContains( 'assimysh_sync_process_queue', $hooks );
 	}
 
 	public function test_do_batch_sends_expected_saas_payload_structure(): void {
-		AMS_Batcher_Queue::$queued[] = [
+		ASSIMYSH_Batcher_Queue::$queued[] = [
 			'request_id'   => 'req-structure-1',
 			'created_at'   => 1700000000,
 			'mode'         => 'full',
@@ -114,23 +114,23 @@ final class AMSBatcherTest extends TestCase {
 			'type_totals'  => [],
 		];
 
-		AMS_Batcher_WC::$count_by_type = [ 'product' => 1 ];
-		AMS_Batcher_WC::$chunks = [
+		ASSIMYSH_Batcher_WC::$count_by_type = [ 'product' => 1 ];
+		ASSIMYSH_Batcher_WC::$chunks = [
 			'product:0:2' => [ [ 'id' => 321, 'name' => 'Demo Product' ] ],
 		];
 
-		AMS_Api_Messenger::$mock_responses = [
+		ASSIMYSH_Api_Messenger::$mock_responses = [
 			[ 'success' => true ],
 		];
 
-		$batcher = new AMS_Batcher();
+		$batcher = new ASSIMYSH_Batcher();
 		$result = $batcher->do_batch();
 
 		$this->assertTrue( $result['success'] );
 		$this->assertSame( 'completed', $result['status'] );
-		$this->assertCount( 1, AMS_Api_Messenger::$requests );
+		$this->assertCount( 1, ASSIMYSH_Api_Messenger::$requests );
 
-		$sent = AMS_Api_Messenger::$requests[0];
+		$sent = ASSIMYSH_Api_Messenger::$requests[0];
 		$this->assertSame( '/store/sync', $sent['endpoint'] );
 
 		$payload = $sent['data'];

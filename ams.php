@@ -3,7 +3,7 @@
  * Plugin Name: Assist My Shop
  * Plugin URI: https://assistmyshop.com
  * Description: Conversational product search for WooCommerce stores, powered by the Assist My Shop service.
- * Version: 1.1.17
+ * Version: 1.1.18
  * Author: Pryvus Inc.
  * Author URI: https://pryvus.com
  * License: GPL v2 or later
@@ -14,7 +14,7 @@
  * Requires at least: 5.0
  * Requires PHP: 8.0
  *
- * @package AMS_WP
+ * @package ASSIMYSH_WP
  * @since   1.0.0
  */
 
@@ -23,14 +23,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Class AMS_WP_Plugin
+ * Class ASSIMYSH_WP_Plugin
  *
  * Main plugin class that handles AI-powered customer support functionality.
  * Manages WooCommerce and WordPress content synchronization with an external
  *
  * @since 1.0.0
  */
-class AMS_WP_Plugin {
+class ASSIMYSH_WP_Plugin {
 
 	/**
 	 * Constructor.
@@ -40,6 +40,7 @@ class AMS_WP_Plugin {
 	 */
 	public function __construct() {
 		$this->define_constants();
+		$this->migrate_legacy_options();
 		$this->load_classes();
 		// Initialize components
 		$this->bootstrap_frontend();
@@ -56,8 +57,50 @@ class AMS_WP_Plugin {
 	 * @return void Registers constants used across plugin classes.
 	 */
 	private function define_constants() {
-		define( 'AMS_PATH', plugin_dir_path( __FILE__ ) );
-		define( 'AMS_URL', plugin_dir_url( __FILE__ ) );
+		define( 'ASSIMYSH_PATH', plugin_dir_path( __FILE__ ) );
+		define( 'ASSIMYSH_URL', plugin_dir_url( __FILE__ ) );
+	}
+
+	/**
+	 * Preserve settings saved by versions that used the shorter prefix.
+	 */
+	private function migrate_legacy_options(): void {
+		if ( get_option( 'assimysh_prefix_migrated', '0' ) === '1' ) {
+			return;
+		}
+
+		$missing = new stdClass();
+		$suffixes = [
+			'ai_model', 'api_key', 'assistant_name', 'background', 'background_light',
+			'batcher_active_job', 'batcher_failed_queue', 'batcher_queue',
+			'border_color', 'border_light', 'chat_title', 'enabled', 'last_sync',
+			'photo_icon', 'post_types', 'primary_color', 'primary_gradient_color',
+			'primary_gradient_end', 'primary_gradient_start', 'primary_hover',
+			'secondary_color', 'store_id', 'sync_engine', 'sync_progress',
+			'text_light', 'text_primary', 'text_secondary', 'widget_title_color',
+		];
+
+		foreach ( $suffixes as $suffix ) {
+			$new_name = 'assimysh_' . $suffix;
+			if ( get_option( $new_name, $missing ) !== $missing ) {
+				continue;
+			}
+
+			$old_value = get_option( 'ams_' . $suffix, $missing );
+			if ( $old_value !== $missing ) {
+				update_option( $new_name, $old_value );
+			}
+		}
+
+		wp_clear_scheduled_hook( 'ams_sync_process_queue' );
+		wp_clear_scheduled_hook( 'ams_sync_process_queue_recurring' );
+		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions( 'ams_sync_process_queue', [], 'assist-my-shop' );
+			as_unschedule_all_actions( 'ams_sync_process_queue_recurring', [], 'assist-my-shop' );
+			as_unschedule_all_actions( 'ams_sync_as_chunk', [], 'assist-my-shop' );
+		}
+
+		update_option( 'assimysh_prefix_migrated', '1' );
 	}
 
 	/**
@@ -66,7 +109,7 @@ class AMS_WP_Plugin {
 	 * @return void Boots admin settings class.
 	 */
 	private function add_admin_pages(): void {
-		new AMS_Admin_Settings();
+		new ASSIMYSH_Admin_Settings();
 	}
 
 
@@ -92,7 +135,7 @@ class AMS_WP_Plugin {
 	 * @since  1.0.0
 	 */
 	private function manage_sync(): void {
-		AMS_Sync::init();
+		ASSIMYSH_Sync::init();
 	}
 
 	/**
@@ -104,7 +147,7 @@ class AMS_WP_Plugin {
 	 * @since  1.0.0
 	 */
 	private function integrate_chat(): void {
-		new AMS_Chat_Manager();
+		new ASSIMYSH_Chat_Manager();
 	}
 
 	/**
@@ -113,7 +156,7 @@ class AMS_WP_Plugin {
 	 * @return void
 	 */
 	private function register_rest_controllers(): void {
-		new AMS_Orders_Rest_Controller();
+		new ASSIMYSH_Orders_Rest_Controller();
 	}
 
 	/**
@@ -136,10 +179,10 @@ class AMS_WP_Plugin {
 			}
 		}
 
-		if ( ! function_exists( 'ams_psr0_autoloader' ) ) {
+		if ( ! function_exists( 'assimysh_psr0_autoloader' ) ) {
 			require_once plugin_dir_path( __FILE__ ) . 'psr0.php';
 		}
-		spl_autoload_register( 'ams_psr0_autoloader' );
+		spl_autoload_register( 'assimysh_psr0_autoloader' );
 	}
 
 	/**
@@ -148,11 +191,11 @@ class AMS_WP_Plugin {
 	 * @return void Loads scripts, styles and localized config.
 	 */
 	public function enqueue_scripts() {
-		if ( get_option( 'ams_enabled', '1' ) !== '1' ) {
+		if ( get_option( 'assimysh_enabled', '1' ) !== '1' ) {
 			return;
 		}
 
-		$store_status = AMS_Api_Messenger::get()->get_store_status_snapshot();
+		$store_status = ASSIMYSH_Api_Messenger::get()->get_store_status_snapshot();
 		if ( ! empty( $store_status['success'] ) && ! empty( $store_status['limit_reached'] ) ) {
 			return;
 		}
@@ -162,30 +205,30 @@ class AMS_WP_Plugin {
 
 		// Enqueue bundled DOMPurify (local only).
 		wp_register_script(
-			'dompurify',
+			'assimysh-dompurify',
 			plugin_dir_url( __FILE__ ) . 'assets/vendor/dompurify.min.js',
 			[],
 			'2.4.0',
 			true
 		);
-		wp_enqueue_script( 'dompurify' );
+		wp_enqueue_script( 'assimysh-dompurify' );
 
 		wp_enqueue_script(
-			'ams-chat',
+			'assimysh-chat',
 			plugin_dir_url( __FILE__ ) . $chat_js,
-			[ 'jquery', 'dompurify' ],
+			[ 'jquery', 'assimysh-dompurify' ],
 			(string) $this->get_asset_version( $chat_js ),
 			true
 		);
 
 		wp_enqueue_style(
-			'ams-chat',
+			'assimysh-chat',
 			plugin_dir_url( __FILE__ ) . $chat_css,
 			[],
 			(string) $this->get_asset_version( $chat_css )
 		);
 
-		wp_localize_script( 'ams-chat', 'Ams', $this->get_localize_object() );
+		wp_localize_script( 'assimysh-chat', 'Assimysh', $this->get_localize_object() );
 
 		// Add custom CSS variables
 		$this->add_custom_styles();
@@ -200,7 +243,7 @@ class AMS_WP_Plugin {
 		// Get custom color values and sanitize
 		$styles = self::get_style_options();
 
-		$ams_widget_title_color   = sanitize_hex_color( $styles['ams_widget_title_color'] ?? '#ffffff' );
+		$assimysh_widget_title_color   = sanitize_hex_color( $styles['assimysh_widget_title_color'] ?? '#ffffff' );
 		$primary_gradient_start   = sanitize_hex_color( $styles['primary_gradient_start'] ?? '#667eea' );
 		$primary_gradient_end     = sanitize_hex_color( $styles['primary_gradient_end'] ?? '#764ba2' );
 		$primary_gradient_color   = sanitize_hex_color( $styles['primary_gradient_color'] ?? '#ffffff' );
@@ -216,7 +259,7 @@ class AMS_WP_Plugin {
 		$border_light             = sanitize_hex_color( $styles['border_light'] ?? '#ddd' );
 
 		$custom_css = ":root {" .
-					  "--ams-chat-title-color: " . esc_attr( $ams_widget_title_color ) . ";" .
+					  "--ams-chat-title-color: " . esc_attr( $assimysh_widget_title_color ) . ";" .
 					  "--ams-primary-gradient-start: " . esc_attr( $primary_gradient_start ) . ";" .
 					  "--ams-primary-gradient-end: " . esc_attr( $primary_gradient_end ) . ";" .
 					  "--ams-primary-gradient-color: " . esc_attr( $primary_gradient_color ) . ";" .
@@ -232,7 +275,7 @@ class AMS_WP_Plugin {
 					  "--ams-border-light: " . esc_attr( $border_light ) . ";" .
 					  "}";
 
-		wp_add_inline_style( 'ams-chat', $custom_css );
+		wp_add_inline_style( 'assimysh-chat', $custom_css );
 	}
 
 	/**
@@ -276,20 +319,20 @@ class AMS_WP_Plugin {
 	 */
 	public static function get_style_options(): array {
 		return [
-			'ams_widget_title_color' 	=> get_option( 'ams_widget_title_color', '#ffffff' ),
-			'primary_gradient_start'    => get_option( 'ams_primary_gradient_start', '#667eea' ),
-			'primary_gradient_end'      => get_option( 'ams_primary_gradient_end', '#764ba2' ),
-			'primary_gradient_color'    => get_option( 'ams_primary_gradient_color', '#ffffff' ),
-			'primary_color'             => get_option( 'ams_primary_color', '#764ba2' ),
-			'primary_hover'             => get_option( 'ams_primary_hover', '#6769cb' ),
-			'secondary_color'           => get_option( 'ams_secondary_color', '#6769cb' ),
-			'text_primary'              => get_option( 'ams_text_primary', '#333' ),
-			'text_secondary'            => get_option( 'ams_text_secondary', '#666' ),
-			'text_light'                => get_option( 'ams_text_light', '#999' ),
-			'background'                => get_option( 'ams_background', '#ffffff' ),
-			'background_light'          => get_option( 'ams_background_light', '#f8f9fa' ),
-			'border_color'              => get_option( 'ams_border_color', '#e0e0e0' ),
-			'border_light'              => get_option( 'ams_border_light', '#ddd' ),
+			'assimysh_widget_title_color' 	=> get_option( 'assimysh_widget_title_color', '#ffffff' ),
+			'primary_gradient_start'    => get_option( 'assimysh_primary_gradient_start', '#667eea' ),
+			'primary_gradient_end'      => get_option( 'assimysh_primary_gradient_end', '#764ba2' ),
+			'primary_gradient_color'    => get_option( 'assimysh_primary_gradient_color', '#ffffff' ),
+			'primary_color'             => get_option( 'assimysh_primary_color', '#764ba2' ),
+			'primary_hover'             => get_option( 'assimysh_primary_hover', '#6769cb' ),
+			'secondary_color'           => get_option( 'assimysh_secondary_color', '#6769cb' ),
+			'text_primary'              => get_option( 'assimysh_text_primary', '#333' ),
+			'text_secondary'            => get_option( 'assimysh_text_secondary', '#666' ),
+			'text_light'                => get_option( 'assimysh_text_light', '#999' ),
+			'background'                => get_option( 'assimysh_background', '#ffffff' ),
+			'background_light'          => get_option( 'assimysh_background_light', '#f8f9fa' ),
+			'border_color'              => get_option( 'assimysh_border_color', '#e0e0e0' ),
+			'border_light'              => get_option( 'assimysh_border_light', '#ddd' ),
 		];
 	}
 
@@ -302,12 +345,12 @@ class AMS_WP_Plugin {
 		$currency_code   = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'USD';
 		$currency_symbol = function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol( $currency_code ) : '$';
 		$cart_url        = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
-		$store_status    = AMS_Api_Messenger::get()->get_store_status_snapshot();
+		$store_status    = ASSIMYSH_Api_Messenger::get()->get_store_status_snapshot();
 
 		return [
-			'AmsAjax'     => [
+			'AssimyshAjax'     => [
 				'ajax_url'          => admin_url( 'admin-ajax.php' ),
-				'nonce'             => wp_create_nonce( 'ams_chat' ),
+				'nonce'             => wp_create_nonce( 'assimysh_chat' ),
 				'store_url'         => home_url(),
 				'streaming_enabled' => false, // Disabled for OpenAI, only Ollama supports streaming
 				'cart_url'          => $cart_url,
@@ -316,10 +359,10 @@ class AMS_WP_Plugin {
 				'locale'            => str_replace( '_', '-', get_locale() ),
 				'limit_reached'     => ! empty( $store_status['limit_reached'] ),
 			],
-			'assistantName' => get_option( 'ams_assistant_name', '' ),
+			'assistantName' => get_option( 'assimysh_assistant_name', '' ),
 		];
 	}
 }
 
 // Initialize the plugin
-new AMS_WP_Plugin();
+new ASSIMYSH_WP_Plugin();

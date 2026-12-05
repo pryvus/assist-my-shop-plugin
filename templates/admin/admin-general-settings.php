@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$store_status_snapshot = AMS_Api_Messenger::get()->get_store_status_snapshot();
+$store_status_snapshot = ASSIMYSH_Api_Messenger::get()->get_store_status_snapshot();
 if ( ! empty( $store_status_snapshot['success'] ) && ! empty( $store_status_snapshot['limit_reached'] ) ) :
 	?>
 	<div class="notice notice-error">
@@ -28,7 +28,7 @@ endif;
 ?>
 
 <form method="post" action="">
-    <?php wp_nonce_field( 'ams_save_settings', 'ams_settings_nonce' ); ?>
+    <?php wp_nonce_field( 'assimysh_save_settings', 'assimysh_settings_nonce' ); ?>
 	<input type="hidden" name="tab" value="general">
 	<table class="form-table">
 		<tr>
@@ -87,7 +87,7 @@ endif;
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Sync Engine', 'assist-my-shop' ); ?></th>
 			<td>
-				<?php $sync_engine = get_option( 'ams_sync_engine', 'batcher' ); ?>
+				<?php $sync_engine = get_option( 'assimysh_sync_engine', 'batcher' ); ?>
 				<fieldset>
 					<label>
 						<input type="radio" name="sync_engine" value="batcher" <?php checked( $sync_engine, 'batcher' ); ?> />
@@ -129,22 +129,22 @@ endif;
 	printf(
 		'%s %s',
 		esc_html__( 'Last sync:', 'assist-my-shop' ),
-		esc_html( get_option( 'ams_last_sync', esc_html__( 'Never', 'assist-my-shop' ) ) )
+		esc_html( get_option( 'assimysh_last_sync', esc_html__( 'Never', 'assist-my-shop' ) ) )
 	);
 	?>
 </p>
 <?php
-$ams_batcher = null;
+$assimysh_batcher = null;
 $sync_progress = null;
-$active_engine = get_option( 'ams_sync_engine', 'batcher' );
+$active_engine = get_option( 'assimysh_sync_engine', 'batcher' );
 
-if ( $active_engine === 'batcher' && class_exists( 'AMS_Batcher' ) ) {
-	$ams_batcher = new AMS_Batcher();
-	$sync_progress = $ams_batcher->get_sync_progress_snapshot();
+if ( $active_engine === 'batcher' && class_exists( 'ASSIMYSH_Batcher' ) ) {
+	$assimysh_batcher = new ASSIMYSH_Batcher();
+	$sync_progress = $assimysh_batcher->get_sync_progress_snapshot();
 }
 
 if ( ! $sync_progress ) {
-	$sync_progress = get_option( 'ams_sync_progress', null );
+	$sync_progress = get_option( 'assimysh_sync_progress', null );
 }
 
 if ( is_array( $sync_progress ) && ! empty( $sync_progress ) ) {
@@ -198,9 +198,9 @@ if ( is_array( $sync_progress ) && ! empty( $sync_progress ) ) {
 
 $debug_active_job = [];
 $debug_queue_items = [];
-if ( $ams_batcher instanceof AMS_Batcher ) {
-	$debug_active_job = $ams_batcher->get_active_job();
-	$debug_queue_items = $ams_batcher->get_queue_items();
+if ( $assimysh_batcher instanceof ASSIMYSH_Batcher ) {
+	$debug_active_job = $assimysh_batcher->get_active_job();
+	$debug_queue_items = $assimysh_batcher->get_queue_items();
 }
 ?>
 <p>

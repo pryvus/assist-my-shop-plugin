@@ -1,5 +1,5 @@
 (function () {
-    const tools = window.AmsStylingTools || {};
+    const tools = window.AssimyshStylingTools || {};
     const presets = tools.presets || {};
     const helloPrompt = tools.hello_prompt || 'Hello! How can I help you today?';
 
@@ -47,67 +47,67 @@
         header_gradient: {
             label: 'Header Gradient',
             fields: [
-                { option: 'ams_primary_gradient_start', label: 'Gradient Start' },
-                { option: 'ams_primary_gradient_end', label: 'Gradient End' },
+                { option: 'assimysh_primary_gradient_start', label: 'Gradient Start' },
+                { option: 'assimysh_primary_gradient_end', label: 'Gradient End' },
             ],
         },
         header_text: {
             label: 'Header Title Text',
-            fields: [{ option: 'ams_widget_title_color', label: 'Title Color' }],
+            fields: [{ option: 'assimysh_widget_title_color', label: 'Title Color' }],
         },
         widget_background: {
             label: 'Widget Background',
-            fields: [{ option: 'ams_background', label: 'Background' }],
+            fields: [{ option: 'assimysh_background', label: 'Background' }],
         },
         assistant_bubble_bg: {
             label: 'Assistant Bubble',
-            fields: [{ option: 'ams_background_light', label: 'Bubble Background' }],
+            fields: [{ option: 'assimysh_background_light', label: 'Bubble Background' }],
         },
         assistant_text: {
             label: 'Assistant Text',
-            fields: [{ option: 'ams_text_primary', label: 'Text Color' }],
+            fields: [{ option: 'assimysh_text_primary', label: 'Text Color' }],
         },
         user_bubble_bg: {
             label: 'User Bubble',
             fields: [
-                { option: 'ams_primary_gradient_start', label: 'Bubble Gradient Start' },
-                { option: 'ams_primary_gradient_end', label: 'Bubble Gradient End' },
+                { option: 'assimysh_primary_gradient_start', label: 'Bubble Gradient Start' },
+                { option: 'assimysh_primary_gradient_end', label: 'Bubble Gradient End' },
             ],
         },
         user_text: {
             label: 'User Text',
-            fields: [{ option: 'ams_primary_gradient_color', label: 'Text Color' }],
+            fields: [{ option: 'assimysh_primary_gradient_color', label: 'Text Color' }],
         },
         card_border: {
             label: 'Product Card Border',
-            fields: [{ option: 'ams_border_color', label: 'Border Color' }],
+            fields: [{ option: 'assimysh_border_color', label: 'Border Color' }],
         },
         card_thumb_bg: {
             label: 'Product Thumbnail Placeholder',
-            fields: [{ option: 'ams_border_light', label: 'Thumbnail Background' }],
+            fields: [{ option: 'assimysh_border_light', label: 'Thumbnail Background' }],
         },
         price_text: {
             label: 'Price Text',
-            fields: [{ option: 'ams_primary_color', label: 'Price Color' }],
+            fields: [{ option: 'assimysh_primary_color', label: 'Price Color' }],
         },
         button_bg: {
             label: 'Button',
             fields: [
-                { option: 'ams_primary_gradient_start', label: 'Button Gradient Start' },
-                { option: 'ams_primary_gradient_end', label: 'Button Gradient End' },
-                { option: 'ams_primary_gradient_color', label: 'Button Text Color' },
+                { option: 'assimysh_primary_gradient_start', label: 'Button Gradient Start' },
+                { option: 'assimysh_primary_gradient_end', label: 'Button Gradient End' },
+                { option: 'assimysh_primary_gradient_color', label: 'Button Text Color' },
             ],
         },
         input_area_bg: {
             label: 'Input Area',
             fields: [
-                { option: 'ams_background_light', label: 'Input Area Background' },
-                { option: 'ams_border_color', label: 'Top Border Color' },
+                { option: 'assimysh_background_light', label: 'Input Area Background' },
+                { option: 'assimysh_border_color', label: 'Top Border Color' },
             ],
         },
         meta_text: {
             label: 'Meta Text',
-            fields: [{ option: 'ams_text_light', label: 'Meta Text Color' }],
+            fields: [{ option: 'assimysh_text_light', label: 'Meta Text Color' }],
         },
     };
 
@@ -117,17 +117,17 @@
             return;
         }
 
-        const gradientStart = getOptionValue('ams_primary_gradient_start', '#667eea');
-        const gradientEnd = getOptionValue('ams_primary_gradient_end', '#764ba2');
-        const gradientText = getOptionValue('ams_primary_gradient_color', '#ffffff');
-        const titleColor = getOptionValue('ams_widget_title_color', '#ffffff');
-        const primaryColor = getOptionValue('ams_primary_color', '#764ba2');
-        const textPrimary = getOptionValue('ams_text_primary', '#333333');
-        const textLight = getOptionValue('ams_text_light', '#999999');
-        const background = getOptionValue('ams_background', '#ffffff');
-        const backgroundLight = getOptionValue('ams_background_light', '#f8f9fa');
-        const borderColor = getOptionValue('ams_border_color', '#e0e0e0');
-        const borderLight = getOptionValue('ams_border_light', '#dddddd');
+        const gradientStart = getOptionValue('assimysh_primary_gradient_start', '#667eea');
+        const gradientEnd = getOptionValue('assimysh_primary_gradient_end', '#764ba2');
+        const gradientText = getOptionValue('assimysh_primary_gradient_color', '#ffffff');
+        const titleColor = getOptionValue('assimysh_widget_title_color', '#ffffff');
+        const primaryColor = getOptionValue('assimysh_primary_color', '#764ba2');
+        const textPrimary = getOptionValue('assimysh_text_primary', '#333333');
+        const textLight = getOptionValue('assimysh_text_light', '#999999');
+        const background = getOptionValue('assimysh_background', '#ffffff');
+        const backgroundLight = getOptionValue('assimysh_background_light', '#f8f9fa');
+        const borderColor = getOptionValue('assimysh_border_color', '#e0e0e0');
+        const borderLight = getOptionValue('assimysh_border_light', '#dddddd');
 
         const header = preview.querySelector('[data-builder-target="header_gradient"]');
         const headerText = preview.querySelector('[data-builder-target="header_text"]');
@@ -245,7 +245,7 @@
             return;
         }
 
-        document.querySelectorAll('input[type="color"][name^="ams_"]').forEach((input) => {
+        document.querySelectorAll('input[type="color"][name^="assimysh_"]').forEach((input) => {
             input.addEventListener('input', renderClassicPreview);
             input.addEventListener('change', renderClassicPreview);
         });

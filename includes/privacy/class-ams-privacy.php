@@ -6,7 +6,7 @@
  * Orchestrates consent detection across multiple cookie consent plugins
  * Uses adapter pattern to support Complianz, CookieYes, and Moove
  */
-class AMS_Privacy
+class ASSIMYSH_Privacy
 {
     /**
      * Singleton instance
@@ -20,9 +20,9 @@ class AMS_Privacy
 
     /**
      * Get singleton instance
-     * @return AMS_Privacy
+     * @return ASSIMYSH_Privacy
      */
-    public static function get_instance(): AMS_Privacy
+    public static function get_instance(): ASSIMYSH_Privacy
     {
         if (self::$instance === null) {
             self::$instance = new self();
@@ -43,19 +43,19 @@ class AMS_Privacy
      */
     private function register_adapters(): void
     {
-        $this->adapters[] = new AMS_Complianz_Adapter();
-        $this->adapters[] = new AMS_CookieYes_Adapter();
-        $this->adapters[] = new AMS_Moove_Adapter();
+        $this->adapters[] = new ASSIMYSH_Complianz_Adapter();
+        $this->adapters[] = new ASSIMYSH_CookieYes_Adapter();
+        $this->adapters[] = new ASSIMYSH_Moove_Adapter();
 
         // Allow custom adapters to be registered
-        do_action('ams_register_consent_adapters', $this);
+        do_action('assimysh_register_consent_adapters', $this);
     }
 
     /**
      * Register a custom consent adapter
-     * @param AMS_Consent_Adapter_Interface $adapter
+     * @param ASSIMYSH_Consent_Adapter_Interface $adapter
      */
-    public function register_adapter(AMS_Consent_Adapter_Interface $adapter): void
+    public function register_adapter(ASSIMYSH_Consent_Adapter_Interface $adapter): void
     {
         $this->adapters[] = $adapter;
     }
@@ -110,7 +110,7 @@ class AMS_Privacy
 
     /**
      * Get all registered adapters
-     * @return AMS_Consent_Adapter_Interface[]
+     * @return ASSIMYSH_Consent_Adapter_Interface[]
      */
     public function get_adapters(): array
     {

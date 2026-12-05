@@ -4,12 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class AMS_Sync_TriggerWP {
-	use Trait_AMS_Sync_Enabled_Types;
+class ASSIMYSH_Sync_TriggerWP {
+	use ASSIMYSH_Trait_Sync_Enabled_Types;
 
-	private AMS_Sync_Orchestrator $orchestrator;
+	private ASSIMYSH_Sync_Orchestrator $orchestrator;
 
-	public function __construct( AMS_Sync_Orchestrator $orchestrator ) {
+	public function __construct( ASSIMYSH_Sync_Orchestrator $orchestrator ) {
 		$this->orchestrator = $orchestrator;
 		$this->init_enabled_types();
 	}
@@ -37,7 +37,7 @@ class AMS_Sync_TriggerWP {
 			return;
 		}
 
-		$request = new AMS_Sync_Request( 'delta', [ $post->post_type ], [ $post_id ], $update ? 'update' : 'create' );
+		$request = new ASSIMYSH_Sync_Request( 'delta', [ $post->post_type ], [ $post_id ], $update ? 'update' : 'create' );
 		$this->orchestrator->run( $request );
 	}
 
@@ -51,7 +51,7 @@ class AMS_Sync_TriggerWP {
 			return;
 		}
 
-		$request = new AMS_Sync_Request( 'delta', [ $post->post_type ], [ $post_id ], 'delete' );
+		$request = new ASSIMYSH_Sync_Request( 'delta', [ $post->post_type ], [ $post_id ], 'delete' );
 		$this->orchestrator->run( $request );
 	}
 

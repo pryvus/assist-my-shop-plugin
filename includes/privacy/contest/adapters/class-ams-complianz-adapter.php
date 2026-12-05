@@ -6,7 +6,7 @@
  * Integrates with Complianz – GDPR/CCPA Cookie Consent plugin
  * https://www.complianz.io/
  */
-class AMS_Complianz_Adapter implements AMS_Consent_Adapter_Interface
+class ASSIMYSH_Complianz_Adapter implements ASSIMYSH_Consent_Adapter_Interface
 {
     /**
      * Check if Complianz plugin is active

@@ -7,21 +7,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Action Scheduler-driven sync engine.
  *
- * Translates an {@see AMS_Sync_Request} into a set of Action Scheduler jobs,
+ * Translates an {@see ASSIMYSH_Sync_Request} into a set of Action Scheduler jobs,
  * one job per chunk of IDs of a single content type. Each job hydrates its
- * chunk via {@see AMS_Source} and POSTs it to /store/sync via
- * {@see AMS_Api_Messenger}. Progress is stored as a flat `{total, processed}`
- * counter in the `ams_sync_progress` option.
+ * chunk via {@see ASSIMYSH_Source} and POSTs it to /store/sync via
+ * {@see ASSIMYSH_Api_Messenger}. Progress is stored as a flat `{total, processed}`
+ * counter in the `assimysh_sync_progress` option.
  */
-class AMS_Sync_AS {
-	use Trait_AMS_Logger;
+class ASSIMYSH_Sync_AS {
+	use ASSIMYSH_Trait_Logger;
 
 	/**
 	 * Action Scheduler hook the worker fires for each chunk.
 	 *
 	 * @var string
 	 */
-	public const HOOK = 'ams_sync_as_chunk';
+	public const HOOK = 'assimysh_sync_as_chunk';
 
 	/**
 	 * Action Scheduler group used to namespace this engine's actions.
@@ -42,7 +42,7 @@ class AMS_Sync_AS {
 	 *
 	 * @var string
 	 */
-	public const PROGRESS_OPTION = 'ams_sync_progress';
+	public const PROGRESS_OPTION = 'assimysh_sync_progress';
 
 	/**
 	 * Bind the AS hook to the chunk handler.
@@ -56,10 +56,10 @@ class AMS_Sync_AS {
 	/**
 	 * Translate a sync request into AS jobs and schedule them.
 	 *
-	 * @param AMS_Sync_Request $request Sync request to dispatch.
+	 * @param ASSIMYSH_Sync_Request $request Sync request to dispatch.
 	 * @return array<string, mixed> Dispatch result.
 	 */
-	public function dispatch( AMS_Sync_Request $request ): array {
+	public function dispatch( ASSIMYSH_Sync_Request $request ): array {
 		if ( ! function_exists( 'as_schedule_single_action' ) ) {
 			return [
 				'success' => false,
@@ -130,12 +130,12 @@ class AMS_Sync_AS {
 		if ( empty( $ids ) ) {
 			return;
 		}
-		if ( ! class_exists( 'AMS_Source' ) || ! class_exists( 'AMS_Api_Messenger' ) ) {
+		if ( ! class_exists( 'ASSIMYSH_Source' ) || ! class_exists( 'ASSIMYSH_Api_Messenger' ) ) {
 			$this->log( 'AMS classes missing in AS chunk handler', [], 'error' );
 			return;
 		}
 
-		$source = new AMS_Source();
+		$source = new ASSIMYSH_Source();
 		$items = $source->get_items_by_ids( $type, $ids );
 
 		if ( empty( $items ) ) {
@@ -149,7 +149,7 @@ class AMS_Sync_AS {
 			$this->map_type_to_collection_key( $type ) => $items,
 		];
 
-		$response = AMS_Api_Messenger::get()->send_to_saas_api( '/store/sync', $payload );
+		$response = ASSIMYSH_Api_Messenger::get()->send_to_saas_api( '/store/sync', $payload );
 		$success = isset( $response['success'] ) && $response['success'] === true;
 
 		if ( ! $success ) {
@@ -168,15 +168,15 @@ class AMS_Sync_AS {
 
 	/**
 	 * Resolve the list of content types for a request, falling back to
-	 * `ams_post_types` when the request itself carries none.
+	 * `assimysh_post_types` when the request itself carries none.
 	 *
-	 * @param AMS_Sync_Request $request Sync request.
+	 * @param ASSIMYSH_Sync_Request $request Sync request.
 	 * @return array<int, string> Content type identifiers.
 	 */
-	private function resolve_types( AMS_Sync_Request $request ): array {
+	private function resolve_types( ASSIMYSH_Sync_Request $request ): array {
 		$types = array_values( array_filter( $request->get_types(), 'is_string' ) );
 		if ( empty( $types ) ) {
-			$enabled = get_option( 'ams_post_types', [] );
+			$enabled = get_option( 'assimysh_post_types', [] );
 			if ( is_array( $enabled ) ) {
 				$types = array_values( array_filter( $enabled, 'is_string' ) );
 			}
@@ -187,18 +187,18 @@ class AMS_Sync_AS {
 	/**
 	 * Build the job plan for a request.
 	 *
-	 * @param AMS_Sync_Request    $request Sync request.
+	 * @param ASSIMYSH_Sync_Request    $request Sync request.
 	 * @param array<int, string>  $types   Content types to include.
 	 * @return array{jobs: array<int, array{type: string, ids: array<int, int>}>, total: int}
 	 */
-	private function plan_chunks( AMS_Sync_Request $request, array $types ): array {
+	private function plan_chunks( ASSIMYSH_Sync_Request $request, array $types ): array {
 		$jobs = [];
 		$total = 0;
 
 		$partial_reasons = [ 'delete', 'update', 'create', 'product_update', 'new_order' ];
 		$is_partial = ! $request->is_full_sync() || in_array( $request->get_reason(), $partial_reasons, true );
 
-		$source_router = new AMS_Source();
+		$source_router = new ASSIMYSH_Source();
 		foreach ( $types as $type ) {
 			if ( $is_partial ) {
 				$ids = array_values( array_filter( array_map( 'intval', $request->get_ids() ), static function ( $id ) {
@@ -275,7 +275,7 @@ class AMS_Sync_AS {
 		if ( $total > 0 && $processed >= $total ) {
 			$progress['status'] = 'completed';
 			$progress['completed_at'] = time();
-			update_option( 'ams_last_sync', current_time( 'mysql' ) );
+			update_option( 'assimysh_last_sync', current_time( 'mysql' ) );
 		}
 
 		update_option( self::PROGRESS_OPTION, $progress );

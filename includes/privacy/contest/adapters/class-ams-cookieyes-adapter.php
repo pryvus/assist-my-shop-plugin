@@ -6,7 +6,7 @@
  * Integrates with CookieYes | GDPR Cookie Consent plugin
  * https://www.cookieyes.com/
  */
-class AMS_CookieYes_Adapter implements AMS_Consent_Adapter_Interface
+class ASSIMYSH_CookieYes_Adapter implements ASSIMYSH_Consent_Adapter_Interface
 {
     /**
      * Check if CookieYes plugin is active

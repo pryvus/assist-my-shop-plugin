@@ -6,7 +6,7 @@
  * Integrates with GDPR Cookie Compliance (Moove) plugin
  * https://www.moove.io/gdpr-cookie-compliance/
  */
-class AMS_Moove_Adapter implements AMS_Consent_Adapter_Interface
+class ASSIMYSH_Moove_Adapter implements ASSIMYSH_Consent_Adapter_Interface
 {
     /**
      * Check if Moove plugin is active

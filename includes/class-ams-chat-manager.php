@@ -7,13 +7,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Frontend chat widget renderer and AJAX handlers.
  */
-class AMS_Chat_Manager {
+class ASSIMYSH_Chat_Manager {
     /**
      * API messenger service instance.
      *
-     * @var AMS_Api_Messenger|null
+     * @var ASSIMYSH_Api_Messenger|null
      */
-    private ?AMS_Api_Messenger $api_messenger;
+    private ?ASSIMYSH_Api_Messenger $api_messenger;
     
 	/**
 	 * Constructor.
@@ -21,13 +21,13 @@ class AMS_Chat_Manager {
 	 * @return void Initializes messenger and registers hooks.
 	 */
 	public function __construct() {
-        $this->api_messenger = AMS_Api_Messenger::get();
+        $this->api_messenger = ASSIMYSH_Api_Messenger::get();
         
 		add_action( 'wp_footer', [ $this, 'add_chat_widget' ] );
-		add_action( 'wp_ajax_ams_chat', [ $this, 'handle_chat_request' ] );
-		add_action( 'wp_ajax_nopriv_ams_chat', [ $this, 'handle_chat_request' ] );
-		add_action( 'wp_ajax_ams_history', [ $this, 'handle_chat_history' ] );
-		add_action( 'wp_ajax_nopriv_ams_history', [ $this, 'handle_chat_history' ] );
+		add_action( 'wp_ajax_assimysh_chat', [ $this, 'handle_chat_request' ] );
+		add_action( 'wp_ajax_nopriv_assimysh_chat', [ $this, 'handle_chat_request' ] );
+		add_action( 'wp_ajax_assimysh_history', [ $this, 'handle_chat_history' ] );
+		add_action( 'wp_ajax_nopriv_assimysh_history', [ $this, 'handle_chat_history' ] );
 	}
 
 	/**
@@ -36,7 +36,7 @@ class AMS_Chat_Manager {
 	 * @return void Outputs widget HTML when plugin is enabled.
 	 */
 	public function add_chat_widget() {
-		if ( get_option( 'ams_enabled', '1' ) !== '1' ) {
+		if ( get_option( 'assimysh_enabled', '1' ) !== '1' ) {
 			return;
 		}
 
@@ -49,13 +49,13 @@ class AMS_Chat_Manager {
                 <div id="ams-chat-header">
                     <div class="ams-chat-persona">
                         <?php
-                        $media_id  = get_option( 'ams_photo_icon' );
+                        $media_id  = get_option( 'assimysh_photo_icon' );
                         $media_url = $media_id ? wp_get_attachment_image_src( $media_id, 'thumbnail' ) : '';
                         if ( $media_url && ! empty( $media_url[0] ) ): ?>
                             <img src="<?php echo esc_url( $media_url[0] ); ?>" class="ams-chat-photo">
                         <?php endif; ?>
                         <div class="ams-chat-meta">
-						    <h4 class="ams-chat-title"><?php echo esc_html( get_option( 'ams_chat_title', 'AI Assistant' ) ); ?></h4>
+						    <h4 class="ams-chat-title"><?php echo esc_html( get_option( 'assimysh_chat_title', 'AI Assistant' ) ); ?></h4>
                             <div class="ams-chat-status">
                                 <span class="ams-chat-status-dot"></span>
                                 <span class="ams-chat-status-text"><?php esc_html_e( 'Online', 'assist-my-shop' ); ?></span>
@@ -80,7 +80,7 @@ class AMS_Chat_Manager {
 	 * @return void Sends JSON response to client.
 	 */
 	public function handle_chat_request() {
-		check_ajax_referer( 'ams_chat', 'nonce' );
+		check_ajax_referer( 'assimysh_chat', 'nonce' );
 
 		$message    = isset( $_POST['message'] ) ? sanitize_text_field( wp_unslash( $_POST['message'] ) ) : '';
 		$session_id = isset( $_POST['session_id'] ) ? sanitize_text_field( wp_unslash( $_POST['session_id'] ) ) : '';
@@ -119,7 +119,7 @@ class AMS_Chat_Manager {
 	 * Mint a signed customer token for the current WordPress user when possible.
 	 *
 	 * Requires a logged-in WP user, a stored SaaS api key, and a cached SaaS-side
-	 * store id (populated by AMS_Api_Messenger::validate_connection()). Returns an
+	 * store id (populated by ASSIMYSH_Api_Messenger::validate_connection()). Returns an
 	 * empty string when any prerequisite is missing — the SaaS will then fall back
 	 * to its guest order-lookup flow.
 	 *
@@ -138,8 +138,8 @@ class AMS_Chat_Manager {
 			return '';
 		}
 
-		$api_key  = (string) get_option( 'ams_api_key', '' );
-		$store_id = (int) get_option( 'ams_store_id', 0 );
+		$api_key  = (string) get_option( 'assimysh_api_key', '' );
+		$store_id = (int) get_option( 'assimysh_store_id', 0 );
 		if ( $api_key === '' || $store_id <= 0 ) {
 			return '';
 		}
@@ -178,7 +178,7 @@ class AMS_Chat_Manager {
 	 * @return array{form_id: string, values: array<string, string>}|null
 	 */
 	private function sanitize_lookup_form_response(): ?array {
-		check_ajax_referer( 'ams_chat', 'nonce' );
+		check_ajax_referer( 'assimysh_chat', 'nonce' );
 		if ( ! isset( $_POST['lookup_form_response'] ) || ! is_array( $_POST['lookup_form_response'] ) ) {
 			return null;
 		}
@@ -219,7 +219,7 @@ class AMS_Chat_Manager {
 	 * @return void Sends JSON response with history data.
 	 */
 	public function handle_chat_history() {
-		check_ajax_referer( 'ams_chat', 'nonce' );
+		check_ajax_referer( 'assimysh_chat', 'nonce' );
 
 		$session_id = isset( $_POST['session_id'] ) ? sanitize_text_field( wp_unslash( $_POST['session_id'] ) ) : '';
 

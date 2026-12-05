@@ -4,19 +4,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function ams_psr0_autoloader($class)
+function assimysh_psr0_autoloader($class)
 {
     // Check if the class belongs to our plugin's namespace
-    if (strpos($class, 'AMS_') === 0) {
+    if (strpos($class, 'ASSIMYSH_') === 0) {
         $basedir = plugin_dir_path(__FILE__) . 'includes' . DIRECTORY_SEPARATOR;
-        return ams_load_class_or_inetrface($class, $basedir);
+        return assimysh_load_class_or_inetrface($class, $basedir);
     }
 }
 
-function ams_load_class_or_inetrface($class, $basedir)
+function assimysh_load_class_or_inetrface($class, $basedir)
 {
-    $class_short = substr($class, 4);
+    $class_short = substr($class, strlen('ASSIMYSH_'));
     $filename_base = strtolower(str_replace('_', '-', $class_short));
+    $privacy_files = [
+        'Consent_Adapter_Interface' => 'privacy/contest/interface-ams-consent-adapter.php',
+        'Complianz_Adapter' => 'privacy/contest/adapters/class-ams-complianz-adapter.php',
+        'CookieYes_Adapter' => 'privacy/contest/adapters/class-ams-cookieyes-adapter.php',
+        'Moove_Adapter' => 'privacy/contest/adapters/class-ams-moove-adapter.php',
+    ];
+    if (isset($privacy_files[$class_short])) {
+        if ($class_short !== 'Consent_Adapter_Interface') {
+            require_once $basedir . $privacy_files['Consent_Adapter_Interface'];
+        }
+        require_once $basedir . $privacy_files[$class_short];
+        return true;
+    }
     $class_file = $basedir . "class-ams-" . $filename_base . '.php';
     if (file_exists($class_file)) {
         require_once $class_file;

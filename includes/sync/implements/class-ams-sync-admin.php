@@ -4,27 +4,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class AMS_Sync_Admin {
-	private AMS_Sync_Orchestrator $orchestrator;
+class ASSIMYSH_Sync_Admin {
+	private ASSIMYSH_Sync_Orchestrator $orchestrator;
 
-	public function __construct( AMS_Sync_Orchestrator $orchestrator ) {
+	public function __construct( ASSIMYSH_Sync_Orchestrator $orchestrator ) {
 		$this->orchestrator = $orchestrator;
 	}
 
 	public function register(): void {
-		add_action( 'wp_ajax_ams_sync_now', [ $this, 'sync_now' ] );
-		add_action( 'wp_ajax_ams_get_sync_progress', [ $this, 'get_sync_progress' ] );
+		add_action( 'wp_ajax_assimysh_sync_now', [ $this, 'sync_now' ] );
+		add_action( 'wp_ajax_assimysh_get_sync_progress', [ $this, 'get_sync_progress' ] );
 	}
 
 	public function sync_now(): void {
-		check_ajax_referer( 'ams_sync', 'nonce' );
+		check_ajax_referer( 'assimysh_sync', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( [ 'message' => 'Insufficient permissions' ], 403 );
 		}
 
-		$types = get_option( 'ams_post_types', [] );
-		$request = new AMS_Sync_Request( 'full', $types, [], 'admin' );
+		$types = get_option( 'assimysh_post_types', [] );
+		$request = new ASSIMYSH_Sync_Request( 'full', $types, [], 'admin' );
 		$result = $this->orchestrator->run( $request );
 		$status = (string) ( $result['status'] ?? '' );
 
@@ -41,8 +41,8 @@ class AMS_Sync_Admin {
 			wp_send_json_error( [ 'message' => 'Insufficient permissions' ], 403 );
 		}
 
-		$last_sync = get_option( 'ams_last_sync', 'Never' );
-		$batcher = new AMS_Batcher();
+		$last_sync = get_option( 'assimysh_last_sync', 'Never' );
+		$batcher = new ASSIMYSH_Batcher();
 		$sync_progress = $batcher->get_sync_progress_snapshot();
 		$queue_size = $batcher->get_queue_size();
 		$active_job = $batcher->get_active_job();

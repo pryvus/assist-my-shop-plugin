@@ -1,16 +1,16 @@
 <?php
 
-class AMS_Batcher_WP extends AMS_Batcher_Base implements AMS_Batcher_Interface {
+class ASSIMYSH_Batcher_WP extends ASSIMYSH_Batcher_Base implements ASSIMYSH_Batcher_Interface {
 
     protected array $_handled_types = ['post']; 
-    private AMS_Source $source;
+    private ASSIMYSH_Source $source;
 
     public function __construct() {
         parent::__construct();
-        $this->source = new AMS_Source();
+        $this->source = new ASSIMYSH_Source();
     }
     
-    public function count_items( AMS_Sync_Request $request, string $type ): int {
+    public function count_items( ASSIMYSH_Sync_Request $request, string $type ): int {
         $this->set_batch_context( $request );
 
         if ( ! $this->supports_type( $type ) ) {
@@ -24,7 +24,7 @@ class AMS_Batcher_WP extends AMS_Batcher_Base implements AMS_Batcher_Interface {
         return $this->source->get_items_count( $type );
     }
 
-    public function get_data_chunk( AMS_Sync_Request $request, string $type, int $limit, int $offset ): array {
+    public function get_data_chunk( ASSIMYSH_Sync_Request $request, string $type, int $limit, int $offset ): array {
         $this->set_batch_context( $request );
 
         if ( ! $this->supports_type( $type ) ) {

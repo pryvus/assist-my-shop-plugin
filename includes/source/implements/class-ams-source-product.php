@@ -1,6 +1,6 @@
 <?php
 
-class AMS_Source_Product implements AMS_Source_Interface
+class ASSIMYSH_Source_Product implements ASSIMYSH_Source_Interface
 {
     /**
      * Get total count of items in the source
