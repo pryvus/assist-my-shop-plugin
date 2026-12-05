@@ -64,6 +64,7 @@ The plugin may transmit store catalog data, chat messages, session identifiers, 
 
 * Prepare WordPress.org distribution with a directory readme and WordPress-managed updates.
 * Require affirmative consent before including order personal data in synchronization.
+* Use consistent Assist My Shop identifiers and file names, with migration for earlier settings.
 
 == Upgrade Notice ==
 

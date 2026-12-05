@@ -6,35 +6,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ );
 }
 
-$GLOBALS['ams_test_wp_options'] = [];
-$GLOBALS['ams_test_wp_scheduled_events'] = [];
-$GLOBALS['ams_test_wp_filters'] = [];
+$GLOBALS['assistmyshop_test_wp_options'] = [];
+$GLOBALS['assistmyshop_test_wp_scheduled_events'] = [];
+$GLOBALS['assistmyshop_test_wp_filters'] = [];
 
 if ( ! function_exists( 'get_option' ) ) {
 	function get_option( string $name, $default = false ) {
-		return array_key_exists( $name, $GLOBALS['ams_test_wp_options'] )
-			? $GLOBALS['ams_test_wp_options'][ $name ]
+		return array_key_exists( $name, $GLOBALS['assistmyshop_test_wp_options'] )
+			? $GLOBALS['assistmyshop_test_wp_options'][ $name ]
 			: $default;
 	}
 }
 
 if ( ! function_exists( 'update_option' ) ) {
 	function update_option( string $name, $value ): bool {
-		$GLOBALS['ams_test_wp_options'][ $name ] = $value;
+		$GLOBALS['assistmyshop_test_wp_options'][ $name ] = $value;
 		return true;
 	}
 }
 
 if ( ! function_exists( 'delete_option' ) ) {
 	function delete_option( string $name ): bool {
-		unset( $GLOBALS['ams_test_wp_options'][ $name ] );
+		unset( $GLOBALS['assistmyshop_test_wp_options'][ $name ] );
 		return true;
 	}
 }
 
 if ( ! function_exists( 'wp_schedule_single_event' ) ) {
 	function wp_schedule_single_event( int $timestamp, string $hook, array $args = [] ): bool {
-		$GLOBALS['ams_test_wp_scheduled_events'][] = [
+		$GLOBALS['assistmyshop_test_wp_scheduled_events'][] = [
 			'timestamp' => $timestamp,
 			'hook'      => $hook,
 			'args'      => $args,
@@ -45,7 +45,7 @@ if ( ! function_exists( 'wp_schedule_single_event' ) ) {
 
 if ( ! function_exists( 'wp_schedule_event' ) ) {
 	function wp_schedule_event( int $timestamp, string $recurrence, string $hook, array $args = [] ): bool {
-		$GLOBALS['ams_test_wp_scheduled_events'][] = [
+		$GLOBALS['assistmyshop_test_wp_scheduled_events'][] = [
 			'timestamp'  => $timestamp,
 			'recurrence' => $recurrence,
 			'hook'       => $hook,
@@ -57,7 +57,7 @@ if ( ! function_exists( 'wp_schedule_event' ) ) {
 
 if ( ! function_exists( 'wp_next_scheduled' ) ) {
 	function wp_next_scheduled( string $hook, array $args = [] ) {
-		foreach ( $GLOBALS['ams_test_wp_scheduled_events'] as $event ) {
+		foreach ( $GLOBALS['assistmyshop_test_wp_scheduled_events'] as $event ) {
 			if ( ( $event['hook'] ?? '' ) !== $hook ) {
 				continue;
 			}
@@ -75,7 +75,7 @@ if ( ! function_exists( 'wp_next_scheduled' ) ) {
 if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
 	function wp_clear_scheduled_hook( string $hook, array $args = [] ): bool {
 		$remaining = [];
-		foreach ( $GLOBALS['ams_test_wp_scheduled_events'] as $event ) {
+		foreach ( $GLOBALS['assistmyshop_test_wp_scheduled_events'] as $event ) {
 			$event_hook = $event['hook'] ?? '';
 			$event_args = $event['args'] ?? [];
 			if ( $event_hook === $hook && $event_args === $args ) {
@@ -84,7 +84,7 @@ if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
 			$remaining[] = $event;
 		}
 
-		$GLOBALS['ams_test_wp_scheduled_events'] = $remaining;
+		$GLOBALS['assistmyshop_test_wp_scheduled_events'] = $remaining;
 		return true;
 	}
 }
@@ -106,11 +106,11 @@ if ( ! function_exists( 'current_time' ) ) {
 
 if ( ! function_exists( 'apply_filters' ) ) {
 	function apply_filters( string $tag, $value ) {
-		if ( ! isset( $GLOBALS['ams_test_wp_filters'][ $tag ] ) ) {
+		if ( ! isset( $GLOBALS['assistmyshop_test_wp_filters'][ $tag ] ) ) {
 			return $value;
 		}
 
-		$callback = $GLOBALS['ams_test_wp_filters'][ $tag ];
+		$callback = $GLOBALS['assistmyshop_test_wp_filters'][ $tag ];
 		return $callback( $value );
 	}
 }
@@ -121,17 +121,17 @@ if ( ! function_exists( 'wp_generate_uuid4' ) ) {
 	}
 }
 
-if ( ! interface_exists( 'AMS_Batcher_Interface' ) ) {
-	interface AMS_Batcher_Interface {
+if ( ! interface_exists( 'ASSISTMYSHOP_Batcher_Interface' ) ) {
+	interface ASSISTMYSHOP_Batcher_Interface {
 		public function supports_type( string $type ): bool;
-		public function count_items( AMS_Sync_Request $request, string $type ): int;
-		public function get_data_chunk( AMS_Sync_Request $request, string $type, int $limit, int $offset ): array;
+		public function count_items( ASSISTMYSHOP_Sync_Request $request, string $type ): int;
+		public function get_data_chunk( ASSISTMYSHOP_Sync_Request $request, string $type, int $limit, int $offset ): array;
 		public function is_enabled(): bool;
 	}
 }
 
-if ( ! class_exists( 'AMS_Sync_Request' ) ) {
-	class AMS_Sync_Request {
+if ( ! class_exists( 'ASSISTMYSHOP_Sync_Request' ) ) {
+	class ASSISTMYSHOP_Sync_Request {
 		private string $request_id;
 		private int $created_at;
 		private string $mode;
@@ -169,13 +169,13 @@ if ( ! class_exists( 'AMS_Sync_Request' ) ) {
 	}
 }
 
-if ( ! class_exists( 'AMS_Api_Messenger' ) ) {
-	class AMS_Api_Messenger {
+if ( ! class_exists( 'ASSISTMYSHOP_Api_Messenger' ) ) {
+	class ASSISTMYSHOP_Api_Messenger {
 		public static array $mock_responses = [];
 		public static array $requests = [];
-		private static ?AMS_Api_Messenger $instance = null;
+		private static ?ASSISTMYSHOP_Api_Messenger $instance = null;
 
-		public static function get(): AMS_Api_Messenger {
+		public static function get(): ASSISTMYSHOP_Api_Messenger {
 			if ( self::$instance === null ) {
 				self::$instance = new self();
 			}
@@ -184,7 +184,7 @@ if ( ! class_exists( 'AMS_Api_Messenger' ) ) {
 
 		public function send_to_saas_api( string $endpoint, array $data ): array {
 			if ( ! empty( $data ) ) {
-				$data['api_key'] = (string) get_option( 'ams_api_key', '' );
+				$data['api_key'] = (string) get_option( 'assistmyshop_api_key', '' );
 			}
 
 			self::$requests[] = [
@@ -201,8 +201,8 @@ if ( ! class_exists( 'AMS_Api_Messenger' ) ) {
 	}
 }
 
-if ( ! class_exists( 'AMS_Batcher_Queue' ) ) {
-	class AMS_Batcher_Queue {
+if ( ! class_exists( 'ASSISTMYSHOP_Batcher_Queue' ) ) {
+	class ASSISTMYSHOP_Batcher_Queue {
 		public static array $queued = [];
 		public static array $failed = [];
 		public static array $requeued = [];
@@ -251,8 +251,8 @@ if ( ! class_exists( 'AMS_Batcher_Queue' ) ) {
 	}
 }
 
-if ( ! class_exists( 'AMS_Batcher_WC' ) ) {
-	class AMS_Batcher_WC implements AMS_Batcher_Interface {
+if ( ! class_exists( 'ASSISTMYSHOP_Batcher_WC' ) ) {
+	class ASSISTMYSHOP_Batcher_WC implements ASSISTMYSHOP_Batcher_Interface {
 		public static bool $enabled = true;
 		public static array $supported_types = [ 'product' ];
 		public static array $count_by_type = [];
@@ -262,14 +262,14 @@ if ( ! class_exists( 'AMS_Batcher_WC' ) ) {
 			return in_array( $type, self::$supported_types, true );
 		}
 
-		public function count_items( AMS_Sync_Request $request, string $type ): int {
+		public function count_items( ASSISTMYSHOP_Sync_Request $request, string $type ): int {
 			if ( isset( self::$count_by_type[ $type ] ) ) {
 				return (int) self::$count_by_type[ $type ];
 			}
 			return 0;
 		}
 
-		public function get_data_chunk( AMS_Sync_Request $request, string $type, int $limit, int $offset ): array {
+		public function get_data_chunk( ASSISTMYSHOP_Sync_Request $request, string $type, int $limit, int $offset ): array {
 			$key = $type . ':' . $offset . ':' . $limit;
 			if ( isset( self::$chunks[ $key ] ) && is_array( self::$chunks[ $key ] ) ) {
 				return self::$chunks[ $key ];
@@ -283,18 +283,18 @@ if ( ! class_exists( 'AMS_Batcher_WC' ) ) {
 	}
 }
 
-if ( ! class_exists( 'AMS_Batcher_WP' ) ) {
-	class AMS_Batcher_WP extends AMS_Batcher_WC {
+if ( ! class_exists( 'ASSISTMYSHOP_Batcher_WP' ) ) {
+	class ASSISTMYSHOP_Batcher_WP extends ASSISTMYSHOP_Batcher_WC {
 		public static bool $enabled = false;
 	}
 }
 
-require_once __DIR__ . '/../includes/traits/trait-ams-logger.php';
-$scheduler_root = __DIR__ . '/../includes/sync/class-ams-sync-scheduler.php';
-$scheduler_impl = __DIR__ . '/../includes/sync/implements/class-ams-sync-scheduler.php';
+require_once __DIR__ . '/../includes/traits/trait-assistmyshop-logger.php';
+$scheduler_root = __DIR__ . '/../includes/sync/class-assistmyshop-sync-scheduler.php';
+$scheduler_impl = __DIR__ . '/../includes/sync/implements/class-assistmyshop-sync-scheduler.php';
 if ( file_exists( $scheduler_root ) ) {
 	require_once $scheduler_root;
 } elseif ( file_exists( $scheduler_impl ) ) {
 	require_once $scheduler_impl;
 }
-require_once __DIR__ . '/../includes/batcher/class-ams-batcher.php';
+require_once __DIR__ . '/../includes/batcher/class-assistmyshop-batcher.php';

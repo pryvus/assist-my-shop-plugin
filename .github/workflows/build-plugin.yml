@@ -17,56 +17,17 @@ jobs:
         uses: actions/checkout@v4
 
       - id: create_zip
-        name: Create plugin ZIP
+        name: Create WordPress.org plugin ZIPs
         run: |
-          set -e
-          PLUGIN_DIR="."
-          PLUGIN_SLUG="assist-my-shop-plugin"
-          BUILD_DIR="$(mktemp -d)"
-          PACKAGE_DIR="$BUILD_DIR/$PLUGIN_SLUG"
-          trap 'rm -rf "$BUILD_DIR"' EXIT
-
-          mkdir -p "$PACKAGE_DIR"
-          rsync -a \
-            --exclude ".git/" \
-            --exclude ".github/" \
-            --exclude "node_modules/" \
-            --exclude "*.DS_Store" \
-            --exclude "*.zip" \
-            "$PLUGIN_DIR/" "$PACKAGE_DIR/"
-
-          # Compile translations: generate .mo files from .po sources if msgfmt is available
-          if command -v msgfmt >/dev/null 2>&1; then
-            echo "Compiling .po -> .mo files"
-            find "$PACKAGE_DIR" -path "*/languages/*.po" -print0 | while IFS= read -r -d '' PO; do
-              MO="${PO%.po}.mo"
-              echo "  $PO -> $MO"
-              msgfmt "$PO" -o "$MO" || true
-            done
-          else
-            echo "msgfmt not found; skipping .po -> .mo compilation"
-          fi
-          # Try to parse plugin version from the main plugin file header
-          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' ams.php || true)
-          if [ -n "$VERSION" ]; then
-            VERSION=$(echo "$VERSION" | sed -E 's/.*Version:[[:space:]]*([^[:space:]]+).*/\1/' | tr -d '\r')
-          fi
-          if [ -z "$VERSION" ]; then
-            # Fallback to run id when version cannot be determined
-            VERSION="${{ github.run_id }}"
-          fi
-          ZIP_NAME="assist-my-shop-plugin-${VERSION}.zip"
-          (cd "$BUILD_DIR" && zip -r "$GITHUB_WORKSPACE/$ZIP_NAME" "$PLUGIN_SLUG" -x "*/node_modules/*" "*.DS_Store")
-          echo "Created $ZIP_NAME"
-          echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_OUTPUT
-          # Export parsed version for later steps
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          bash scripts/build-wordpress-org-zip.sh "$GITHUB_WORKSPACE/dist"
+          VERSION="$(sed -n 's/^ \* Version: //p' assistmyshop.php | head -1)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: assist-my-shop-plugin-${{ steps.create_zip.outputs.version }}
-          path: ${{ steps.create_zip.outputs.ZIP_NAME || 'assist-my-shop-plugin-*.zip' }}
+          name: assist-my-shop-${{ steps.create_zip.outputs.version }}
+          path: dist/assist-my-shop-${{ steps.create_zip.outputs.version }}-*.zip
 
       - name: Ensure git tag exists and push if missing
         id: ensure_tag
@@ -96,5 +57,5 @@ jobs:
           tag: v${{ steps.create_zip.outputs.version }}
           name: "Assist My Shop v${{ steps.create_zip.outputs.version }}"
           body: "Automated release for version ${{ steps.create_zip.outputs.version }}"
-          artifacts: ${{ steps.create_zip.outputs.ZIP_NAME }}
+          artifacts: dist/assist-my-shop-${{ steps.create_zip.outputs.version }}-*.zip
           token: ${{ secrets.GITHUB_TOKEN }}

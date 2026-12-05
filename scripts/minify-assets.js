@@ -6,15 +6,15 @@ const path = require('path');
 const pluginRoot = path.resolve(__dirname, '..');
 
 const jsFiles = [
-    'assets/chat.js',
-    'assets/admin/js/media-uploader.js',
-    'assets/admin/js/ams-admin.js',
-    'assets/admin/js/ams-styling-tools.js',
+    'assets/assistmyshop-chat.js',
+    'assets/admin/js/assistmyshop-media-uploader.js',
+    'assets/admin/js/assistmyshop-admin.js',
+    'assets/admin/js/assistmyshop-styling-tools.js',
 ];
 
 const cssFiles = [
-    'assets/chat.css',
-    'assets/admin/css/ams-styling-tools.css',
+    'assets/assistmyshop-chat.css',
+    'assets/admin/css/assistmyshop-styling-tools.css',
 ];
 
 function minifyJs(content) {
