@@ -5,6 +5,11 @@ plugin_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 plugin_version="$(sed -n 's/^ \* Version: //p' "$plugin_root/ams.php" | head -1)"
 output_dir="${1:-$plugin_root/dist}"
 
+if [[ $# -gt 1 ]]; then
+  echo "Usage: $0 [output_dir]" >&2
+  exit 1
+fi
+
 if [[ ! "$plugin_version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
   echo "Invalid plugin version: $plugin_version" >&2
   exit 1
@@ -20,6 +25,14 @@ mkdir -p "$package_dir"
 cp "$plugin_root/ams.php" "$plugin_root/psr0.php" "$plugin_root/readme.txt" "$package_dir/"
 cp -R "$plugin_root/includes" "$plugin_root/templates" "$plugin_root/assets" "$plugin_root/languages" "$package_dir/"
 
-zip_file="$output_dir/assist-my-shop-$plugin_version.zip"
-(cd "$build_dir" && zip -qr "$zip_file" assist-my-shop)
-echo "$zip_file"
+with_translations="$output_dir/assist-my-shop-$plugin_version-with-translations.zip"
+without_translations="$output_dir/assist-my-shop-$plugin_version-without-translations.zip"
+
+rm -f "$with_translations" "$without_translations"
+(cd "$build_dir" && zip -qr "$with_translations" assist-my-shop)
+
+rm -rf "$package_dir/languages"
+(cd "$build_dir" && zip -qr "$without_translations" assist-my-shop)
+
+echo "$with_translations"
+echo "$without_translations"
