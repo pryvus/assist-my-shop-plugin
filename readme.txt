@@ -4,7 +4,7 @@ Tags: woocommerce, product search, shopping assistant, ai search
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.16
+Stable tag: 1.1.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,10 @@ The store owner initiates connection by entering an API key and saving the setti
 The plugin may transmit store catalog data, chat messages, session identifiers, and, when optional order features are in use, order details to the Assist My Shop service. Whether order personal data is included depends on the data and consent settings; an order's payment or fulfillment status alone is not treated as consent. See the service [Privacy Policy](https://assistmyshop.com/legal/privacy-policy.html) for retention and processing details.
 
 == Changelog ==
+
+= 1.1.17 =
+
+* Use plugin-specific handles for the admin media script and settings page.
 
 = 1.1.16 =
 

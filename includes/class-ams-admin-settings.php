@@ -44,7 +44,7 @@ class AMS_Admin_Settings {
         // Enqueue the WordPress media script
         wp_enqueue_media();
         wp_enqueue_script(
-            'my-custom-media-upload',
+            'assistmyshop-media-upload',
             AMS_URL . $media_uploader_js,
             array( 'jquery' ),
             (string) $this->get_asset_version( $media_uploader_js ),
@@ -95,7 +95,7 @@ class AMS_Admin_Settings {
             ],
         ] );
 
-        if ( 'settings_page_ai-assistant' === $hook_suffix ) {
+        if ( 'settings_page_assistmyshop-settings' === $hook_suffix ) {
             wp_enqueue_style(
                 'ams-styling-tools',
                 AMS_URL . $styling_tools_css,
@@ -166,7 +166,7 @@ class AMS_Admin_Settings {
 			'Assist My Shop Settings',
 			'Assist My Shop',
 			'manage_options',
-			'ai-assistant',
+			'assistmyshop-settings',
 			[ $this, 'admin_page' ]
 		);
 	}
@@ -216,9 +216,9 @@ class AMS_Admin_Settings {
 
 			<!-- Tab Navigation -->
 			<nav class="nav-tab-wrapper">
-				<a href="?page=ai-assistant&tab=general"
+				<a href="?page=assistmyshop-settings&tab=general"
 				   class="nav-tab <?php echo $current_tab === 'general' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'General Settings', 'assist-my-shop' ); ?></a>
-				<a href="?page=ai-assistant&tab=styling"
+				<a href="?page=assistmyshop-settings&tab=styling"
 				   class="nav-tab <?php echo $current_tab === 'styling' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Chat Styling', 'assist-my-shop' ); ?></a>
 			</nav>
 
