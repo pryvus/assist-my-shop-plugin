@@ -3,7 +3,7 @@
  * Plugin Name: Assist My Shop
  * Plugin URI: https://assistmyshop.com
  * Description: Conversational product search for WooCommerce stores, powered by the Assist My Shop service.
- * Version: 1.1.18
+ * Version: 1.1.19
  * Author: Pryvus Inc.
  * Author URI: https://pryvus.com
  * License: GPL v2 or later

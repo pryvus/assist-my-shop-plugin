@@ -149,7 +149,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 
 			<?php
-			$hidden_colors = [
+			$assimysh_hidden_colors = [
 				'assimysh_widget_title_color'     => $assimysh_widget_title_color,
 				'assimysh_primary_gradient_start' => $primary_gradient_start,
 				'assimysh_primary_gradient_end'   => $primary_gradient_end,
@@ -165,8 +165,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				'assimysh_border_color'           => $border_color,
 				'assimysh_border_light'           => $border_light,
 			];
-			foreach ( $hidden_colors as $name => $value ) : ?>
-				<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
+			foreach ( $assimysh_hidden_colors as $assimysh_name => $assimysh_value ) : ?>
+				<input type="hidden" name="<?php echo esc_attr( $assimysh_name ); ?>" value="<?php echo esc_attr( $assimysh_value ); ?>">
 			<?php endforeach; ?>
 		</div>
 	</div>
