@@ -21,7 +21,7 @@ $assistmyshop_store_status_snapshot = ASSISTMYSHOP_Api_Messenger::get()->get_sto
 if ( ! empty( $assistmyshop_store_status_snapshot['success'] ) && ! empty( $assistmyshop_store_status_snapshot['limit_reached'] ) ) :
 	?>
 	<div class="notice notice-error">
-		<p><?php esc_html_e( 'Your store has reached its query limit. The chat widget is hidden on the storefront until requests become available again or the plan is upgraded.', 'assist-my-shop' ); ?></p>
+		<p><?php esc_html_e( 'Your store has reached its query limit. The chat widget is hidden on the storefront until requests become available again or the plan is upgraded.', 'pryvus-assist-my-shop-conversational-product-search' ); ?></p>
 	</div>
 	<?php
 endif;
@@ -32,80 +32,80 @@ endif;
 	<input type="hidden" name="tab" value="general">
 	<table class="form-table">
 		<tr>
-				<th scope="row"><?php esc_html_e( 'Connection Status', 'assist-my-shop' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Connection Status', 'pryvus-assist-my-shop-conversational-product-search' ); ?></th>
 				<td>
 					<div class="ams-status-card">
 						<div class="ams-status-card__header">
-							<strong><?php esc_html_e( 'Status', 'assist-my-shop' ); ?></strong>
+							<strong><?php esc_html_e( 'Status', 'pryvus-assist-my-shop-conversational-product-search' ); ?></strong>
 						</div>
 						<div class="ams-status-card__body">
 							<span id="ams-connection-indicator" class="ams-connection-indicator"></span>
-							<span id="ams-connection-status-text" class="ams-status-card__value"><?php esc_html_e( 'Checking connection...', 'assist-my-shop' ); ?></span>
+							<span id="ams-connection-status-text" class="ams-status-card__value"><?php esc_html_e( 'Checking connection...', 'pryvus-assist-my-shop-conversational-product-search' ); ?></span>
 						</div>
-						<div class="ams-status-card__message"><?php esc_html_e( 'Live status of plugin connection to backend API.', 'assist-my-shop' ); ?></div>
+						<div class="ams-status-card__message"><?php esc_html_e( 'Live status of plugin connection to backend API.', 'pryvus-assist-my-shop-conversational-product-search' ); ?></div>
 					</div>
 				</td>
 		</tr>
 		<tr>
-			<th scope="row"><?php esc_html_e( 'Current Plan & Limits', 'assist-my-shop' ); ?></th>
+			<th scope="row"><?php esc_html_e( 'Current Plan & Limits', 'pryvus-assist-my-shop-conversational-product-search' ); ?></th>
 			<td>
 				<div id="ams-plan-summary" class="ams-plan-summary">
 					<div class="ams-plan-summary__header">
-						<strong id="ams-plan-name"><?php esc_html_e( 'Loading...', 'assist-my-shop' ); ?></strong>
+						<strong id="ams-plan-name"><?php esc_html_e( 'Loading...', 'pryvus-assist-my-shop-conversational-product-search' ); ?></strong>
 						<button type="button" id="ams-refresh-store-status" class="ams-plan-summary__refresh">
-							<?php esc_html_e( 'Refresh', 'assist-my-shop' ); ?>
+							<?php esc_html_e( 'Refresh', 'pryvus-assist-my-shop-conversational-product-search' ); ?>
 						</button>
 					</div>
 					<div id="ams-plan-status-message" class="ams-plan-summary__message">
-						<?php esc_html_e( 'Connect the plugin to load your current plan and limits.', 'assist-my-shop' ); ?>
+						<?php esc_html_e( 'Connect the plugin to load your current plan and limits.', 'pryvus-assist-my-shop-conversational-product-search' ); ?>
 					</div>
 					<div id="ams-plan-usage" class="ams-plan-summary__usage ams-hidden">-</div>
 					<div id="ams-plan-progress" class="ams-plan-summary__progress ams-hidden" aria-hidden="true">
 						<div id="ams-plan-progress-bar" class="ams-plan-summary__progress-bar"></div>
 					</div>
 					<div class="ams-plan-summary__hint">
-						<?php esc_html_e( 'Usage updates automatically every 5 minutes. Use Refresh to update it immediately after a plan or billing change.', 'assist-my-shop' ); ?>
+						<?php esc_html_e( 'Usage updates automatically every 5 minutes. Use Refresh to update it immediately after a plan or billing change.', 'pryvus-assist-my-shop-conversational-product-search' ); ?>
 					</div>
 				</div>
 			</td>
 		</tr>
 		<tr>
-			<th scope="row"><?php esc_html_e( 'Enable Assist My Shop', 'assist-my-shop' ); ?></th>
+			<th scope="row"><?php esc_html_e( 'Enable Assist My Shop', 'pryvus-assist-my-shop-conversational-product-search' ); ?></th>
 			<td>
 				<input type="checkbox" name="enabled" value="1" <?php checked( $enabled, '1' ); ?> />
-				<p class="description"><?php esc_html_e( 'Enable the AI chat widget on your store', 'assist-my-shop' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Enable the AI chat widget on your store', 'pryvus-assist-my-shop-conversational-product-search' ); ?></p>
 			</td>
 		</tr>
 		<tr>
-			<th scope="row"><?php esc_html_e( 'API Key', 'assist-my-shop' ); ?></th>
+			<th scope="row"><?php esc_html_e( 'API Key', 'pryvus-assist-my-shop-conversational-product-search' ); ?></th>
 			<td>
 				<input type="text" name="api_key" value="<?php echo esc_attr( $api_key ); ?>"
 				       class="regular-text" required/>
-				<p class="description"><?php esc_html_e( 'Your store\'s API key from the SaaS dashboard', 'assist-my-shop' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Your store\'s API key from the SaaS dashboard', 'pryvus-assist-my-shop-conversational-product-search' ); ?></p>
 			</td>
 		</tr>
 		<tr>
-			<th scope="row"><?php esc_html_e( 'Sync Engine', 'assist-my-shop' ); ?></th>
+			<th scope="row"><?php esc_html_e( 'Sync Engine', 'pryvus-assist-my-shop-conversational-product-search' ); ?></th>
 			<td>
 				<?php $assistmyshop_sync_engine = get_option( 'assistmyshop_sync_engine', 'batcher' ); ?>
 				<fieldset>
 					<label>
 						<input type="radio" name="sync_engine" value="batcher" <?php checked( $assistmyshop_sync_engine, 'batcher' ); ?> />
-						<?php esc_html_e( 'Batcher (default)', 'assist-my-shop' ); ?>
+						<?php esc_html_e( 'Batcher (default)', 'pryvus-assist-my-shop-conversational-product-search' ); ?>
 					</label><br>
 					<label>
 						<input type="radio" name="sync_engine" value="action_scheduler" <?php checked( $assistmyshop_sync_engine, 'action_scheduler' ); ?> />
-						<?php esc_html_e( 'Action Scheduler jobs (50 items per job)', 'assist-my-shop' ); ?>
+						<?php esc_html_e( 'Action Scheduler jobs (50 items per job)', 'pryvus-assist-my-shop-conversational-product-search' ); ?>
 					</label>
-					<p class="description"><?php esc_html_e( 'Batcher uses the internal queue with cron-driven chunking. Action Scheduler schedules one job per 50 items; jobs run sequentially in the assist-my-shop group.', 'assist-my-shop' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Batcher uses the internal queue with cron-driven chunking. Action Scheduler schedules one job per 50 items; jobs run sequentially in the assist-my-shop group.', 'pryvus-assist-my-shop-conversational-product-search' ); ?></p>
 				</fieldset>
 			</td>
 		</tr>
 		<tr>
-			<th scope="row"><?php esc_html_e( 'Content Types to Sync', 'assist-my-shop' ); ?></th>
+			<th scope="row"><?php esc_html_e( 'Content Types to Sync', 'pryvus-assist-my-shop-conversational-product-search' ); ?></th>
 			<td>
 				<fieldset>
-					<legend class="screen-reader-text"><span><?php esc_html_e( 'Content Types', 'assist-my-shop' ); ?></span></legend>
+					<legend class="screen-reader-text"><span><?php esc_html_e( 'Content Types', 'pryvus-assist-my-shop-conversational-product-search' ); ?></span></legend>
 					<?php foreach ( $available_post_types as $post_type => $post_type_object ): ?>
 						<label>
 								<input type="checkbox" name="post_types[]"
@@ -115,7 +115,7 @@ endif;
 								<span class="ams-post-type-code">(<?php echo esc_html( $post_type ); ?>)</span>
 							</label><br>
 						<?php endforeach; ?>
-					<p class="description"><?php esc_html_e( 'Select which content types the AI should have knowledge about. Products are recommended for e-commerce stores.', 'assist-my-shop' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Select which content types the AI should have knowledge about. Products are recommended for e-commerce stores.', 'pryvus-assist-my-shop-conversational-product-search' ); ?></p>
 				</fieldset>
 			</td>
 		</tr>
@@ -123,13 +123,13 @@ endif;
 	<?php submit_button(); ?>
 </form>
 
-<h2><?php esc_html_e( 'Data Sync Status', 'assist-my-shop' ); ?></h2>
+<h2><?php esc_html_e( 'Data Sync Status', 'pryvus-assist-my-shop-conversational-product-search' ); ?></h2>
 <p>
 	<?php
 	printf(
 		'%s %s',
-		esc_html__( 'Last sync:', 'assist-my-shop' ),
-		esc_html( get_option( 'assistmyshop_last_sync', esc_html__( 'Never', 'assist-my-shop' ) ) )
+		esc_html__( 'Last sync:', 'pryvus-assist-my-shop-conversational-product-search' ),
+		esc_html( get_option( 'assistmyshop_last_sync', esc_html__( 'Never', 'pryvus-assist-my-shop-conversational-product-search' ) ) )
 	);
 	?>
 </p>
@@ -169,15 +169,15 @@ if ( is_array( $assistmyshop_sync_progress ) && ! empty( $assistmyshop_sync_prog
 
 	echo '<div class="notice notice-info inline">';
 	if ( $status === 'queued' ) {
-		echo '<p><strong>' . esc_html__( 'Background sync queued.', 'assist-my-shop' ) . '</strong> ' . esc_html__( 'Waiting for worker...', 'assist-my-shop' ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Background sync queued.', 'pryvus-assist-my-shop-conversational-product-search' ) . '</strong> ' . esc_html__( 'Waiting for worker...', 'pryvus-assist-my-shop-conversational-product-search' ) . '</p>';
 	} elseif ( $status === 'completed' ) {
-		echo '<p><strong>' . esc_html__( 'Last sync completed.', 'assist-my-shop' ) . '</strong></p>';
+		echo '<p><strong>' . esc_html__( 'Last sync completed.', 'pryvus-assist-my-shop-conversational-product-search' ) . '</strong></p>';
 	}
-	echo '<p><strong>' . esc_html__( 'Progress:', 'assist-my-shop' ) . '</strong> '
+	echo '<p><strong>' . esc_html__( 'Progress:', 'pryvus-assist-my-shop-conversational-product-search' ) . '</strong> '
 		. esc_html( (string) $assistmyshop_processed ) . ' '
-		. esc_html__( 'of', 'assist-my-shop' ) . ' '
+		. esc_html__( 'of', 'pryvus-assist-my-shop-conversational-product-search' ) . ' '
 		. esc_html( (string) $assistmyshop_total ) . ' '
-		. esc_html__( 'items', 'assist-my-shop' )
+		. esc_html__( 'items', 'pryvus-assist-my-shop-conversational-product-search' )
 		. ' (' . esc_html( (string) $assistmyshop_percent ) . '%)</p>';
 
 	if ( ! empty( $assistmyshop_sync_progress['current_post_type'] ) ) {
@@ -186,7 +186,7 @@ if ( is_array( $assistmyshop_sync_progress ) && ! empty( $assistmyshop_sync_prog
 		echo '<p>';
 		printf(
 			// translators: 1: content type, 2: processed item count, 3: total item count.
-			esc_html__( 'Currently syncing: %1$s (%2$d of %3$d)', 'assist-my-shop' ),
+			esc_html__( 'Currently syncing: %1$s (%2$d of %3$d)', 'pryvus-assist-my-shop-conversational-product-search' ),
 			esc_html( (string) $assistmyshop_sync_progress['current_post_type'] ),
 			esc_html( (string) $assistmyshop_current_processed ),
 			esc_html( (string) $assistmyshop_current_total )
@@ -204,7 +204,7 @@ if ( $assistmyshop_batcher instanceof ASSISTMYSHOP_Batcher ) {
 }
 ?>
 <p>
-	<button type="button" class="button" id="ams-sync-now"><?php esc_html_e( 'Sync Now', 'assist-my-shop' ); ?></button>
+	<button type="button" class="button" id="ams-sync-now"><?php esc_html_e( 'Sync Now', 'pryvus-assist-my-shop-conversational-product-search' ); ?></button>
 		<span id="sync-status" class="ams-sync-status"></span>
 	</p>
 <?php  if (defined( 'WP_DEBUG' ) && WP_DEBUG ) : ?>

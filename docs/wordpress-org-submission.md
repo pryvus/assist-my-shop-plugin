@@ -4,12 +4,12 @@
 
 Run `scripts/build-wordpress-org-zip.sh dist`. The script reads the version from `assistmyshop.php` and creates two archives:
 
-- `dist/assist-my-shop-<version>-with-translations.zip` includes the bundled `.po`, `.mo`, and `.pot` files.
-- `dist/assist-my-shop-<version>-without-translations.zip` omits the `languages` directory for WordPress.org-managed translations.
+- `dist/pryvus-assist-my-shop-conversational-product-search-<version>-with-translations.zip` includes the bundled `.po`, `.mo`, and `.pot` files.
+- `dist/pryvus-assist-my-shop-conversational-product-search-<version>-without-translations.zip` keeps an empty `languages` directory for the `Domain Path` header and relies on WordPress.org-managed translations.
 
-Both archives contain the same top-level `assist-my-shop` plugin directory. The GitHub Actions release uses this build script and contains both variants. Upload the chosen archive at https://wordpress.org/plugins/developers/add/ while signed in as the verified WordPress.org account `pryvus`.
+Both archives contain the same top-level `pryvus-assist-my-shop-conversational-product-search` plugin directory. The GitHub Actions release uses this build script and contains both variants. Upload the chosen archive at https://wordpress.org/plugins/developers/add/ while signed in as the verified WordPress.org account `pryvus`.
 
-The proposed WordPress.org slug is `assist-my-shop`, matching the plugin text domain and ZIP folder. Confirm the slug assigned by the Plugins Team before committing the first SVN release. Older GitHub ZIPs used the folder `assist-my-shop-plugin` and main file `ams.php`; this package uses `assist-my-shop/assistmyshop.php`. Existing stores need an upgrade plan because WordPress identifies an installed plugin by its folder and main file path. Do not activate both copies on the same store.
+The requested WordPress.org slug is `pryvus-assist-my-shop-conversational-product-search`, matching the plugin text domain and ZIP folder. Confirm the slug assigned by the Plugins Team before committing the first SVN release. Older GitHub ZIPs used the folder `assist-my-shop-plugin` and main file `ams.php`; the previous review ZIP used `assist-my-shop/assistmyshop.php`; this package uses `pryvus-assist-my-shop-conversational-product-search/assistmyshop.php`. Existing stores need an upgrade plan because WordPress identifies an installed plugin by its folder and main file path. Do not activate multiple copies on the same store.
 
 ## Checks completed
 

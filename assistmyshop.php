@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Assist My Shop
+ * Plugin Name: Pryvus Assist My Shop: Conversational Product Search
  * Plugin URI: https://assistmyshop.com
  * Description: Conversational product search for WooCommerce stores, powered by the Assist My Shop service.
  * Version: 1.1.16
@@ -9,7 +9,7 @@
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires Plugins: woocommerce
- * Text Domain: assist-my-shop
+ * Text Domain: pryvus-assist-my-shop-conversational-product-search
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 8.0

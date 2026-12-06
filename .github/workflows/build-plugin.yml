@@ -26,8 +26,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: assist-my-shop-${{ steps.create_zip.outputs.version }}
-          path: dist/assist-my-shop-${{ steps.create_zip.outputs.version }}-*.zip
+          name: pryvus-assist-my-shop-conversational-product-search-${{ steps.create_zip.outputs.version }}
+          path: dist/pryvus-assist-my-shop-conversational-product-search-${{ steps.create_zip.outputs.version }}-*.zip
 
       - name: Ensure git tag exists and push if missing
         id: ensure_tag
@@ -55,7 +55,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           tag: v${{ steps.create_zip.outputs.version }}
-          name: "Assist My Shop v${{ steps.create_zip.outputs.version }}"
+          name: "Pryvus Assist My Shop: Conversational Product Search v${{ steps.create_zip.outputs.version }}"
           body: "Automated release for version ${{ steps.create_zip.outputs.version }}"
-          artifacts: dist/assist-my-shop-${{ steps.create_zip.outputs.version }}-*.zip
+          artifacts: dist/pryvus-assist-my-shop-conversational-product-search-${{ steps.create_zip.outputs.version }}-*.zip
           token: ${{ secrets.GITHUB_TOKEN }}

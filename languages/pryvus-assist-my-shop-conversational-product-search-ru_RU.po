@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Assist My Shop 1.1.16\n"
+"Project-Id-Version: Pryvus Assist My Shop: Conversational Product Search 1.1.16\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
