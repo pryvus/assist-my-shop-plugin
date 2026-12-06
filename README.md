@@ -1,4 +1,4 @@
-# Assist My Shop — AI Search & Shopping Assistant for WooCommerce
+# Pryvus Assist My Shop: Conversational Product Search
 
 ![WordPress](https://img.shields.io/badge/WordPress-6%2B-blue)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-7%2B-purple)
@@ -114,7 +114,7 @@ https://github.com/pryvus/assist-my-shop-plugin/releases
 
 Download the latest file:
 
-assist-my-shop-plugin.zip
+pryvus-assist-my-shop-conversational-product-search-<version>-without-translations.zip
 
 ---
 
