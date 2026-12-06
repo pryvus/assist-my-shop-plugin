@@ -64,34 +64,34 @@ class ASSISTMYSHOP_Admin_Settings {
             'ajax_url' => admin_url( 'admin-ajax.php' ),
             'nonce'    => wp_create_nonce( 'assistmyshop_sync' ),
             'i18n'     => [
-                'connected'             => __( 'Connected', 'assist-my-shop' ),
-                'not_connected'         => __( 'Not connected', 'assist-my-shop' ),
-                'checking_connection'   => __( 'Checking connection...', 'assist-my-shop' ),
-                'refresh'               => __( 'Refresh', 'assist-my-shop' ),
-                'refreshing'            => __( 'Refreshing...', 'assist-my-shop' ),
-                'unexpected_response'   => __( 'Unexpected response', 'assist-my-shop' ),
-                'request_failed'        => __( 'Request failed', 'assist-my-shop' ),
-                'limit_reached'         => __( 'Query limit reached', 'assist-my-shop' ),
-                'failed_fetch_progress' => __( 'Failed to fetch progress', 'assist-my-shop' ),
-                'sync_in_progress'      => __( 'Sync in progress...', 'assist-my-shop' ),
-                'sync_complete'         => __( 'Sync complete — last sync:', 'assist-my-shop' ),
-                'error_polling'         => __( 'Error polling sync progress', 'assist-my-shop' ),
-                'scheduling_sync'       => __( 'Scheduling background sync...', 'assist-my-shop' ),
-                'sync_scheduled'        => __( 'Background sync scheduled — polling progress...', 'assist-my-shop' ),
-                'sync_failed'           => __( 'Sync failed:', 'assist-my-shop' ),
-                'failed_schedule'       => __( 'Failed to schedule sync', 'assist-my-shop' ),
-                'overall'               => __( 'Overall:', 'assist-my-shop' ),
-                'of'                    => __( 'of', 'assist-my-shop' ),
-                'items'                 => __( 'items', 'assist-my-shop' ),
-                'currently_syncing'     => __( 'Currently syncing:', 'assist-my-shop' ),
-                'unknown'               => __( 'Unknown', 'assist-my-shop' ),
-                'plan_unknown'          => __( 'Unknown plan', 'assist-my-shop' ),
-                'request_limit'         => __( 'Request limit', 'assist-my-shop' ),
-                'requests_used'         => __( 'Requests used', 'assist-my-shop' ),
-                'requests_remaining'    => __( 'Requests remaining', 'assist-my-shop' ),
-                'billing_cycle'         => __( 'Billing cycle', 'assist-my-shop' ),
-                'not_available'         => __( 'Not available', 'assist-my-shop' ),
-                'not_connected_yet'     => __( 'Connect the plugin to load your current plan and limits.', 'assist-my-shop' ),
+                'connected'             => __( 'Connected', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'not_connected'         => __( 'Not connected', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'checking_connection'   => __( 'Checking connection...', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'refresh'               => __( 'Refresh', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'refreshing'            => __( 'Refreshing...', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'unexpected_response'   => __( 'Unexpected response', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'request_failed'        => __( 'Request failed', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'limit_reached'         => __( 'Query limit reached', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'failed_fetch_progress' => __( 'Failed to fetch progress', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'sync_in_progress'      => __( 'Sync in progress...', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'sync_complete'         => __( 'Sync complete — last sync:', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'error_polling'         => __( 'Error polling sync progress', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'scheduling_sync'       => __( 'Scheduling background sync...', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'sync_scheduled'        => __( 'Background sync scheduled — polling progress...', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'sync_failed'           => __( 'Sync failed:', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'failed_schedule'       => __( 'Failed to schedule sync', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'overall'               => __( 'Overall:', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'of'                    => __( 'of', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'items'                 => __( 'items', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'currently_syncing'     => __( 'Currently syncing:', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'unknown'               => __( 'Unknown', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'plan_unknown'          => __( 'Unknown plan', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'request_limit'         => __( 'Request limit', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'requests_used'         => __( 'Requests used', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'requests_remaining'    => __( 'Requests remaining', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'billing_cycle'         => __( 'Billing cycle', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'not_available'         => __( 'Not available', 'pryvus-assist-my-shop-conversational-product-search' ),
+                'not_connected_yet'     => __( 'Connect the plugin to load your current plan and limits.', 'pryvus-assist-my-shop-conversational-product-search' ),
             ],
         ] );
 
@@ -112,7 +112,7 @@ class ASSISTMYSHOP_Admin_Settings {
             );
 
             wp_localize_script( 'assistmyshop-styling-tools', 'AssistMyShopStylingTools', [
-                'hello_prompt' => __( 'Hello! How can I help you today?', 'assist-my-shop' ),
+                'hello_prompt' => __( 'Hello! How can I help you today?', 'pryvus-assist-my-shop-conversational-product-search' ),
                 'presets'      => $this->get_style_presets(),
             ] );
         }
@@ -188,7 +188,7 @@ class ASSISTMYSHOP_Admin_Settings {
 
             // Verify user capability
             if ( ! current_user_can( 'manage_options' ) ) {
-                echo '<div class="notice notice-error"><p>' . esc_html__( 'Insufficient permissions to save settings.', 'assist-my-shop' ) . '</p></div>';
+                echo '<div class="notice notice-error"><p>' . esc_html__( 'Insufficient permissions to save settings.', 'pryvus-assist-my-shop-conversational-product-search' ) . '</p></div>';
             } else {
                 $this->handle_submit( $_POST );
             }
@@ -212,14 +212,14 @@ class ASSISTMYSHOP_Admin_Settings {
 
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Assist My Shop Settings', 'assist-my-shop' ); ?></h1>
+			<h1><?php esc_html_e( 'Assist My Shop Settings', 'pryvus-assist-my-shop-conversational-product-search' ); ?></h1>
 
 			<!-- Tab Navigation -->
 			<nav class="nav-tab-wrapper">
 				<a href="?page=assistmyshop-settings&tab=general"
-				   class="nav-tab <?php echo $current_tab === 'general' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'General Settings', 'assist-my-shop' ); ?></a>
+				   class="nav-tab <?php echo $current_tab === 'general' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'General Settings', 'pryvus-assist-my-shop-conversational-product-search' ); ?></a>
 				<a href="?page=assistmyshop-settings&tab=styling"
-				   class="nav-tab <?php echo $current_tab === 'styling' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Chat Styling', 'assist-my-shop' ); ?></a>
+				   class="nav-tab <?php echo $current_tab === 'styling' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Chat Styling', 'pryvus-assist-my-shop-conversational-product-search' ); ?></a>
 			</nav>
 
 			<?php
@@ -248,9 +248,9 @@ class ASSISTMYSHOP_Admin_Settings {
              src="<?php echo esc_attr( $media_url ); ?>"
              class="ams-photo-image-preview <?php echo $media_id ? '' : 'is-hidden'; ?>"
         />
-        <button class="button assistmyshop_photo_media_upload"><?php esc_html_e( 'Upload Image', 'assist-my-shop' ); ?></button>
+        <button class="button assistmyshop_photo_media_upload"><?php esc_html_e( 'Upload Image', 'pryvus-assist-my-shop-conversational-product-search' ); ?></button>
         <button class="button assistmyshop_photo_media_remove"
-                class="<?php echo $media_id ? '' : 'is-hidden'; ?>"><?php esc_html_e( 'Remove Image', 'assist-my-shop' ); ?></button>
+                class="<?php echo $media_id ? '' : 'is-hidden'; ?>"><?php esc_html_e( 'Remove Image', 'pryvus-assist-my-shop-conversational-product-search' ); ?></button>
         <?php
     }
 
@@ -325,12 +325,12 @@ class ASSISTMYSHOP_Admin_Settings {
             // Handle styling options
             $this->update_styling_options( $POST );
 
-            echo '<div class="notice notice-success"><p>' . esc_html__( 'Styling settings saved!', 'assist-my-shop' ) . '</p></div>';
+            echo '<div class="notice notice-success"><p>' . esc_html__( 'Styling settings saved!', 'pryvus-assist-my-shop-conversational-product-search' ) . '</p></div>';
         } else {
             // Handle general settings
             $this->update_general_options( $POST );
 
-            echo '<div class="notice notice-success"><p>' . esc_html__( 'Settings saved! Store sync has been scheduled in the background.', 'assist-my-shop' ) . '</p></div>';
+            echo '<div class="notice notice-success"><p>' . esc_html__( 'Settings saved! Store sync has been scheduled in the background.', 'pryvus-assist-my-shop-conversational-product-search' ) . '</p></div>';
 
         }
     }
@@ -444,7 +444,7 @@ class ASSISTMYSHOP_Admin_Settings {
         check_ajax_referer( 'assistmyshop_sync', 'nonce' );
 
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_send_json_error( [ 'message' => __( 'Insufficient permissions', 'assist-my-shop' ) ], 403 );
+            wp_send_json_error( [ 'message' => __( 'Insufficient permissions', 'pryvus-assist-my-shop-conversational-product-search' ) ], 403 );
         }
 
         $force_refresh = ! empty( $_POST['refresh'] );

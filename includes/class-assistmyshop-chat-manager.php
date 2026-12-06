@@ -58,7 +58,7 @@ class ASSISTMYSHOP_Chat_Manager {
 						    <h4 class="ams-chat-title"><?php echo esc_html( get_option( 'assistmyshop_chat_title', 'AI Assistant' ) ); ?></h4>
                             <div class="ams-chat-status">
                                 <span class="ams-chat-status-dot"></span>
-                                <span class="ams-chat-status-text"><?php esc_html_e( 'Online', 'assist-my-shop' ); ?></span>
+                                <span class="ams-chat-status-text"><?php esc_html_e( 'Online', 'pryvus-assist-my-shop-conversational-product-search' ); ?></span>
                             </div>
                         </div>
                     </div>
@@ -66,8 +66,8 @@ class ASSISTMYSHOP_Chat_Manager {
                 </div>
 				<div id="ams-chat-messages"></div>
 				<div id="ams-chat-input-container">
-					<input type="text" id="ams-chat-input" placeholder="<?php echo esc_attr__( 'Ask me...', 'assist-my-shop' ); ?>"/>
-					<button id="ams-chat-send"><?php esc_html_e( 'Send', 'assist-my-shop' ); ?></button>
+					<input type="text" id="ams-chat-input" placeholder="<?php echo esc_attr__( 'Ask me...', 'pryvus-assist-my-shop-conversational-product-search' ); ?>"/>
+					<button id="ams-chat-send"><?php esc_html_e( 'Send', 'pryvus-assist-my-shop-conversational-product-search' ); ?></button>
 				</div>
 			</div>
 		</div>
@@ -86,7 +86,7 @@ class ASSISTMYSHOP_Chat_Manager {
 		$session_id = isset( $_POST['session_id'] ) ? sanitize_text_field( wp_unslash( $_POST['session_id'] ) ) : '';
 
 		if ( empty( $message ) ) {
-			wp_send_json_error( [ 'error' => __( 'Message is required', 'assist-my-shop' ) ], 400 );
+			wp_send_json_error( [ 'error' => __( 'Message is required', 'pryvus-assist-my-shop-conversational-product-search' ) ], 400 );
 		}
 
 		$payload = [
@@ -224,7 +224,7 @@ class ASSISTMYSHOP_Chat_Manager {
 		$session_id = isset( $_POST['session_id'] ) ? sanitize_text_field( wp_unslash( $_POST['session_id'] ) ) : '';
 
 		if ( empty( $session_id ) ) {
-			wp_send_json_error( [ 'error' => __( 'Session ID is required', 'assist-my-shop' ) ], 400 );
+			wp_send_json_error( [ 'error' => __( 'Session ID is required', 'pryvus-assist-my-shop-conversational-product-search' ) ], 400 );
 		}
 
 		$response = $this->api_messenger->send_to_saas_api( '/chat/history', [
@@ -234,7 +234,7 @@ class ASSISTMYSHOP_Chat_Manager {
 
 		// Ensure we always have a valid response
 		if ( ! $response || ! is_array( $response ) ) {
-			wp_send_json_error( [ 'error' => __( 'Failed to retrieve chat history', 'assist-my-shop' ) ], 500 );
+			wp_send_json_error( [ 'error' => __( 'Failed to retrieve chat history', 'pryvus-assist-my-shop-conversational-product-search' ) ], 500 );
 		}
 
 		wp_send_json( $response );

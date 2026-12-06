@@ -1,4 +1,4 @@
-=== Assist My Shop ===
+=== Pryvus Assist My Shop: Conversational Product Search ===
 Contributors: pryvus
 Tags: woocommerce, product search, shopping assistant, ai search
 Requires at least: 5.0
@@ -23,7 +23,7 @@ The [website](https://assistmyshop.com/) shows an illustrative chat preview, and
 == Installation ==
 
 1. Install and activate WooCommerce.
-2. Install and activate Assist My Shop.
+2. Install and activate Pryvus Assist My Shop: Conversational Product Search.
 3. Create an [Assist My Shop account](https://app.assistmyshop.com/registry) and obtain the store API key.
 4. In WordPress admin, open Settings > Assist My Shop. Enter the API key and choose the content types to sync.
 5. Save the settings, check the connection status, and verify the assistant on the storefront.
@@ -65,6 +65,7 @@ The plugin may transmit store catalog data, chat messages, session identifiers, 
 * Prepare WordPress.org distribution with a directory readme and WordPress-managed updates.
 * Require affirmative consent before including order personal data in synchronization.
 * Use consistent Assist My Shop identifiers and file names, with migration for earlier settings.
+* Align the directory display name, text domain, and package folder with the requested permalink.
 
 == Upgrade Notice ==
 
