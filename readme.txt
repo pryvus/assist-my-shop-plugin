@@ -2,7 +2,7 @@
 Contributors: pryvus
 Tags: woocommerce, product search, shopping assistant, ai search
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.1.16
 License: GPLv2 or later
