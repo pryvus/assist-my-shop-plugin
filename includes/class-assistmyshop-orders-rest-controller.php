@@ -18,7 +18,6 @@ class ASSISTMYSHOP_Orders_Rest_Controller {
 	private const REST_NAMESPACE = 'woo-ai/v1';
 	private const ROUTE          = '/orders/lookup';
 	private const MAX_CLOCK_SKEW = 300;
-	private const NONCE_TTL      = 300;
 	private const ORDERS_LIMIT   = 5;
 
 	/**
@@ -114,7 +113,8 @@ class ASSISTMYSHOP_Orders_Rest_Controller {
 		if ( ! ctype_digit( $timestamp ) ) {
 			return false;
 		}
-		if ( abs( time() - (int) $timestamp ) > self::MAX_CLOCK_SKEW ) {
+		$now = time();
+		if ( abs( $now - (int) $timestamp ) > self::MAX_CLOCK_SKEW ) {
 			return false;
 		}
 
@@ -127,7 +127,10 @@ class ASSISTMYSHOP_Orders_Rest_Controller {
 		if ( get_transient( $nonce_cache_key ) !== false ) {
 			return false;
 		}
-		set_transient( $nonce_cache_key, 1, self::NONCE_TTL );
+		// A future timestamp can remain valid until timestamp + MAX_CLOCK_SKEW.
+		// Keep the nonce through that final valid second to prevent replay.
+		$nonce_ttl = (int) $timestamp + self::MAX_CLOCK_SKEW - $now + 1;
+		set_transient( $nonce_cache_key, 1, $nonce_ttl );
 
 		return true;
 	}
