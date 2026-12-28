@@ -32,6 +32,13 @@ The [website](https://assistmyshop.com/) shows an illustrative chat preview, and
 
 No theme edits are required. The assistant uses the current store's WooCommerce product catalog; it does not replace the existing search box.
 
+== Screenshots ==
+
+1. A shopper asks about botanical prints in the chat widget on a demo WooCommerce store.
+2. Preview the chat widget and choose a color preset or adjust individual elements.
+3. Set the assistant’s name, profile image and chat title.
+4. Choose the sync engine and the types of content to include in the assistant’s catalog.
+
 == Frequently Asked Questions ==
 
 = Is an Assist My Shop account required? =

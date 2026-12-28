@@ -37,3 +37,9 @@ Corrections for https://assistmyshop.com/how-it-works/ and https://assistmyshop.
 - https://developer.wordpress.org/plugins/wordpress-org/how-to-use-subversion/
 - https://developer.wordpress.org/plugins/wordpress-org/plugin-assets/
 - https://wordpress.org/plugins/plugin-check/
+
+## Maintaining the WordPress.org listing
+
+The PNGs in `.wordpress-org/` correspond to the top-level SVN `assets/` directory. Keep that directory in place when updating SVN trunk and tags. If the artwork changes, copy the updated PNGs into SVN `assets/` and commit them with the MIME type `image/png`. The plugin's own `assets/` folder contains runtime files and is packaged separately.
+
+Keep the numbered captions in the `Screenshots` section of `readme.txt` in the same order as `screenshot-1.png`, `screenshot-2.png`, and so on. Verify the captions in the new stable tag and check the public listing after release.
