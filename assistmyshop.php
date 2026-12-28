@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Pryvus Assist My Shop: Conversational Product Search
+ * Plugin Name: Assist My Shop – AI Product Search for WooCommerce
  * Plugin URI: https://assistmyshop.com
- * Description: Conversational product search for WooCommerce stores, powered by the Assist My Shop service.
- * Version: 1.1.16
+ * Description: Assist My Shop adds AI product search to WooCommerce. Shoppers describe what they need and get recommendations from your catalog.
+ * Version: 1.1.17
  * Author: Pryvus Inc.
  * Author URI: https://pryvus.com
  * License: GPL v2 or later

@@ -1,4 +1,4 @@
-# Pryvus Assist My Shop: Conversational Product Search
+# Assist My Shop – AI Product Search for WooCommerce
 
 ![WordPress](https://img.shields.io/badge/WordPress-6%2B-blue)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-7%2B-purple)
