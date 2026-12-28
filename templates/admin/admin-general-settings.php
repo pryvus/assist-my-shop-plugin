@@ -77,11 +77,19 @@ endif;
 			</td>
 		</tr>
 		<tr>
-			<th scope="row"><?php esc_html_e( 'API Key', 'pryvus-assist-my-shop-conversational-product-search' ); ?></th>
+			<th scope="row"><label for="assistmyshop-api-key"><?php esc_html_e( 'API Key', 'pryvus-assist-my-shop-conversational-product-search' ); ?></label></th>
 			<td>
-				<input type="text" name="api_key" value="<?php echo esc_attr( $api_key ); ?>"
+				<input type="text" id="assistmyshop-api-key" name="api_key" autocomplete="off" spellcheck="false" aria-describedby="assistmyshop-key-help" value="<?php echo esc_attr( $api_key ); ?>"
 				       class="regular-text" required/>
-				<p class="description"><?php esc_html_e( 'Your store\'s API key from the SaaS dashboard', 'pryvus-assist-my-shop-conversational-product-search' ); ?></p>
+				<p id="assistmyshop-key-help" class="description">
+					<?php if ( empty( $api_key ) ) : ?>
+						<a href="https://app.assistmyshop.com/registry" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Create a free account', 'pryvus-assist-my-shop-conversational-product-search' ); ?></a>
+						&middot;
+					<?php endif; ?>
+					<a href="https://app.assistmyshop.com/stores" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Find my store key', 'pryvus-assist-my-shop-conversational-product-search' ); ?></a>
+					<br>
+					<?php esc_html_e( 'Open or add this store in Assist My Shop. Copy its Consumer Key here. Keep the Consumer Secret private.', 'pryvus-assist-my-shop-conversational-product-search' ); ?>
+				</p>
 			</td>
 		</tr>
 		<tr>
@@ -120,6 +128,9 @@ endif;
 			</td>
 		</tr>
 	</table>
+	<?php if ( empty( $api_key ) ) : ?>
+		<p><?php esc_html_e( 'Select Products, enable the widget and save changes. Once connected, sync your products and ask the widget about a published product on your storefront.', 'pryvus-assist-my-shop-conversational-product-search' ); ?></p>
+	<?php endif; ?>
 	<?php submit_button(); ?>
 </form>
 

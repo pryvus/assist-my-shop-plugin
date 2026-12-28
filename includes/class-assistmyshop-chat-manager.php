@@ -94,6 +94,7 @@ class ASSISTMYSHOP_Chat_Manager {
 			'message'    => $message,
 			'session_id' => $session_id,
 			'ai_model'   => 'openai',
+			'is_store_manager' => current_user_can( 'manage_woocommerce' ) || current_user_can( 'manage_options' ),
 		];
 
 		$customer_token = $this->maybe_mint_customer_token();

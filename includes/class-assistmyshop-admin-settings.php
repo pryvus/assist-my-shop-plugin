@@ -295,7 +295,9 @@ class ASSISTMYSHOP_Admin_Settings {
      * @return void Updates API key, enable flag and synced post types.
      */
     private function update_general_options( array $POST ) {
-        update_option( 'assistmyshop_api_key', sanitize_text_field( $POST['api_key'] ) );
+        if ( update_option( 'assistmyshop_api_key', sanitize_text_field( wp_unslash( $POST['api_key'] ) ) ) ) {
+            ASSISTMYSHOP_Api_Messenger::get()->reload_credentials();
+        }
         update_option( 'assistmyshop_enabled', isset( $POST['enabled'] ) ? '1' : '0' );
         // Always use OpenAI (ChatGPT)
         update_option( 'assistmyshop_ai_model', 'openai' );

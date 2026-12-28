@@ -4,13 +4,15 @@ Tags: woocommerce, ai shopping assistant, product search, conversational search,
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.17
+Stable tag: 1.1.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Assist My Shop adds AI product search to WooCommerce. Shoppers describe what they need and get recommendations from your catalog.
 
 == Description ==
+
+Start free with 50 queries a month on the Spark plan. An Assist My Shop account and a store API key are required. [See current plans and limits](https://assistmyshop.com/pricing/).
 
 Assist My Shop adds an AI shopping assistant to your WooCommerce store. Shoppers can ask for products in their own words, even if they don't know the product name. For example, a shopper can ask for a waterproof backpack, then narrow the search to one that fits a laptop.
 
@@ -26,9 +28,9 @@ The [website](https://assistmyshop.com/) shows an illustrative chat preview, and
 
 1. Install and activate WooCommerce.
 2. Install and activate Pryvus Assist My Shop – AI Product Search for WooCommerce.
-3. Create an [Assist My Shop account](https://app.assistmyshop.com/registry) and obtain the store API key.
+3. Create an [Assist My Shop account](https://app.assistmyshop.com/registry) and open [Stores](https://app.assistmyshop.com/stores). Add or select your store and copy its Consumer Key.
 4. In WordPress admin, open Settings > Assist My Shop. Enter the API key and choose the content types to sync.
-5. Save the settings, check the connection status, and verify the assistant on the storefront.
+5. Save the settings, check the connection status, and sync Products. Ask the storefront widget about a published product and open a suggested item.
 
 No theme edits are required. The assistant uses the current store's WooCommerce product catalog; it does not replace the existing search box.
 
@@ -65,9 +67,16 @@ The store owner initiates connection by entering an API key and saving the setti
 
 == Privacy ==
 
+The hosted service records the first successful connection, product indexing and product recommendation times per store to measure setup. It distinguishes results requested by store managers from other results using a yes/no flag sent with chat requests. No additional customer identifier is required for these measurements.
+
 The plugin may transmit store catalog data, chat messages, session identifiers, and, when optional order features are in use, order details to the Assist My Shop service. Whether order personal data is included depends on the data and consent settings; an order's payment or fulfillment status alone is not treated as consent. See the service [Privacy Policy](https://assistmyshop.com/legal/privacy-policy.html) for retention and processing details.
 
 == Changelog ==
+
+= 1.1.18 =
+
+* Open settings from the Plugins screen and find account setup and store credentials beside the API key field.
+* Clarify how to sync products and try a first product search.
 
 = 1.1.17 =
 

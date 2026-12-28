@@ -66,6 +66,13 @@ class ASSISTMYSHOP_Api_Messenger {
 		$this->store_api_key = get_option( 'assistmyshop_api_key', '' );
 	}
 
+	/** Discard cached status and credentials after a merchant changes the key. */
+	public function reload_credentials(): void {
+		$this->define_properties();
+		delete_transient( self::STORE_STATUS_TRANSIENT );
+		delete_option( 'assistmyshop_store_id' );
+	}
+
 	/**
 	 * Send JSON request to SaaS API endpoint.
 	 *
